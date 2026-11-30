@@ -12,15 +12,15 @@ window.PRACTICE = [
       "a prediction that has survived repeated testing"
     ],
     a: 1,
-    why: "Bacharach (1989, p. 496). The four elements are constructs, relations and mechanism, assumptions, and boundary conditions. A typology or a single case is not enough."
+    why: "Bacharach (1989, p. 496) defines a theory as a statement of relations among concepts within boundary assumptions and constraints. The course reads that as four elements: constructs, relations and mechanism, assumptions, and boundary conditions. A typology or a single case is not enough."
   },
   {
     type: "Definition",
     tag: "Bacharach",
-    q: "Which of these is NOT one of Bacharach's four elements of a theory?",
+    q: "Which of these is NOT one of the four elements of a theory used in this course?",
     opts: ["Constructs", "Mechanisms", "Sample size", "Boundary conditions"],
     a: 2,
-    why: "Sample size is an empirical design choice. The four elements are constructs, relations and mechanisms, assumptions, and boundary conditions."
+    why: "Sample size is an empirical design choice. The four elements used in this course are constructs, relations and mechanisms, assumptions, and boundary conditions."
   },
   {
     type: "Definition",
