@@ -235,6 +235,17 @@
 
   /* ---------------- module step player ---------------- */
 
+  function overviewCard(o) {
+    var h = '<article class="overview">';
+    h += '<div class="ov-kicker">In plain words</div>';
+    h += '<h2>' + (o.title || "What the theory is saying") + "</h2>";
+    o.plain.forEach(function (p) { h += "<p>" + p + "</p>"; });
+    h += '<div class="ov-example"><b>Example.</b> ' + o.example + "</div>";
+    if (o.fig) h += '<div class="fig ov-fig">' + o.fig + "</div>";
+    h += "</article>";
+    return h;
+  }
+
   function viewModule(id) {
     var m = moduleById(id);
     if (!m) return '<p>Module not found. <button class="btn" data-nav="home">Back to the modules</button></p>';
@@ -248,6 +259,8 @@
     h += '<p class="module-sub">' + m.subtitle + "</p>";
     h += '<div class="module-count">' + (done ? done + " of " + m.steps.length + " answered" : m.steps.length + " steps") + "</div>";
     h += "</div>";
+
+    if (m.overview) h += overviewCard(m.overview);
 
     h += '<div class="step-stack">';
     m.steps.forEach(function (st, i) {
