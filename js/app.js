@@ -7,7 +7,7 @@
   var KEY = "mt_steps_v3";
 
   var data = load();
-  var state = { view: "home", moduleId: null, step: 0 };
+  var state = { view: "cheat", moduleId: null, step: 0 };
   var practice = { order: [], idx: 0, answers: {}, filter: "All", done: false };
 
   function load() {
@@ -99,7 +99,7 @@
       items[i].classList.toggle("active", items[i].getAttribute("data-side") === active);
     }
 
-    var html = "";
+    var html = '<button class="side-step" data-side="cheat" data-nav="cheat"><span class="n">00</span><span class="t">Cheat sheet</span></button>';
     MODULES.forEach(function (m) {
       var isActive = state.view === "module" && state.moduleId === m.id;
       var complete = moduleDoneCount(m) === m.steps.length;
@@ -162,46 +162,12 @@
     var y = window.scrollY;
     var app = $("#app");
     var html = "";
-    if (state.view === "home") html = viewHome();
-    else if (state.view === "module") html = viewModule(state.moduleId);
+    if (state.view === "module") html = viewModule(state.moduleId);
     else if (state.view === "exam") html = viewExam();
-    else if (state.view === "cheat") html = viewCheat();
-    document.body.classList.toggle("home", state.view === "home");
+    else html = viewCheat();
     app.innerHTML = html;
     syncChrome();
     if (preserve) window.scrollTo(0, y);
-  }
-
-  /* ---------------- home ---------------- */
-
-  function viewHome() {
-    var h = "";
-    h += '<div class="chooser">';
-    h += '<div class="chooser-head">';
-    h += '<div class="kicker">UESTC SEM · 管理理论 · Fall 2026</div>';
-    h += "<h1>Choose a module</h1>";
-    h += '<p class="lede">Twelve modules in the order the sessions covered them. The introduction and Bacharach’s organizational theory come first, then the ten theories.</p>';
-    h += "</div>";
-
-    h += '<div class="choose-grid">';
-    MODULES.forEach(function (m) {
-      var done = moduleDoneCount(m);
-      var complete = done === m.steps.length;
-      var note = complete ? "Complete" : (done ? done + " of " + m.steps.length + " steps" : m.steps.length + " steps");
-      h += '<button class="choose-card' + (complete ? " done" : "") + '" data-nav="module" data-id="' + m.id + '">';
-      h += '<span class="num">' + m.num + "</span>";
-      h += '<span class="ct"><b>' + m.title + '</b><span><span class="pp">' + m.paper + "</span> · " + note + "</span></span>";
-      h += '<span class="cp">' + (complete ? "✓" : "→") + "</span>";
-      h += "</button>";
-    });
-    h += "</div>";
-
-    h += '<div class="chooser-exam">';
-    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>' + PRACTICE.length + ' exam-style questions. Answer, then read why it is right or wrong, which theory it belongs to, and the idea behind it.</p></div>';
-    h += '<div class="row"><button class="btn" data-nav="exam">Start practising</button></div>';
-    h += "</div>";
-    h += "</div>";
-    return h;
   }
 
   /* ---------------- module step player ---------------- */
@@ -219,11 +185,11 @@
 
   function viewModule(id) {
     var m = moduleById(id);
-    if (!m) return '<p>Module not found. <button class="btn" data-nav="home">Back to the modules</button></p>';
+    if (!m) return '<p>Module not found. <button class="btn" data-nav="cheat">Back to the overview</button></p>';
     var done = moduleDoneCount(m);
     var h = "";
 
-    h += '<button class="back" data-nav="home">← All modules</button>';
+    h += '<button class="back" data-nav="cheat">← Overview</button>';
     h += '<div class="module-lead">';
     h += '<div class="module-tag">' + m.paper + "</div>";
     h += '<h1 class="module-title">' + m.title + "</h1>";
@@ -306,7 +272,7 @@
     h += '<div class="row">';
     if (nm) h += '<button class="btn primary" data-nav="module" data-id="' + nm.id + '">Next module: ' + nm.title + " →</button>";
     h += '<button class="btn teal" data-nav="exam">Practise exam questions</button>';
-    h += '<button class="btn ghost" data-nav="home">All modules</button>';
+    h += '<button class="btn ghost" data-nav="cheat">Overview</button>';
     h += "</div></div>";
     return h;
   }
@@ -321,23 +287,26 @@
 
   function viewCheat() {
     var h = "";
-    h += '<div class="kicker">Print this page</div>';
-    h += "<h1>One-page cheat sheet</h1>";
-    h += '<p class="lede">The open-book page. Theory in one line, names and years, then what to do if you blank.</p>';
+    h += '<div class="module-lead">';
+    h += '<div class="module-tag">Module 00 · All theories</div>';
+    h += '<h1 class="module-title">Cheat sheet</h1>';
+    h += '<p class="module-sub">Every theory in one page, with the paper it comes from. Use it as the map, then open a module for the full lesson.</p>';
+    h += '<div class="module-count">11 theories · 11 papers</div>';
+    h += "</div>";
     h += '<div class="row no-print" style="margin:16px 0 22px"><button class="btn" data-action="print">Print this page</button></div>';
 
     h += '<div class="cheat-grid">';
-    h += cheat("Weber", "Three sources of authority: traditional, charismatic, rational-legal. Bureaucracy is rational-legal authority built into structure. Advantage is predictability and accountability, not efficiency. Formal rationality follows the rule; substantive rationality judges the outcome. The gap is the iron cage.");
-    h += cheat("Simon", "Bounded rationality: intendedly rational but limited by information, cognition and time. Satisficing stops at the first option above the aspiration level. Organisation simplifies decisions through procedures, training, decision premises and the means-ends chain.");
-    h += cheat("Institutional theory", "Legitimacy is a survival condition. Formal structure as myth and ceremony. Isomorphism: coercive, mimetic, normative. Decoupling separates the certificate from the work. Optimal distinctiveness balances conformity and differentiation.");
-    h += cheat("Resource dependence", "Dependence is the flip side of power. Power is the asymmetry between the two directions. Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses: buffer, bridge, co-opt, integrate, political action. Outside-in constraint, against RBV's inside-out VRIO advantage.");
-    h += cheat("Transaction cost economics", "Boundary set by production cost plus governance cost. Attributes: uncertainty, frequency, asset specificity; specificity is the pivot. The fundamental transformation makes a competitive relation bilateral. ΔC stays positive and shrinks. ΔG can go negative. Integrate when ΔC + ΔG is below zero.");
-    h += cheat("Behavioral theory", "The firm is a coalition, so no single maximand. Quasi-resolution: local rationality, acceptable levels, sequential attention. Uncertainty avoidance via short feedback, negotiated environment, buffers. Problemistic search is motivated, local and biased. Aspiration is a blend of industry average and own past.");
-    h += cheat("Upper echelons (1984 and 2007)", "Outcomes partially predicted by TMT backgrounds. Proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The team, not the hero. Moderators: discretion, job demands, power distribution, behavioural integration, environmental uncertainty. Mechanism is what saves it from being only a framework.");
-    h += cheat("Attention-based view", "Attention is noticing, encoding, interpreting, and focusing time and effort on issues and answers. Three principles: focus, situated attention, structural distribution. Attention structures: rules, players, positions, resources. Channels carry issues. Moves feed back into structure, so attention is path-dependent.");
-    h += cheat("Goal setting", "Specific and difficult goals beat do-your-best. Four mechanisms: direction, effort, persistence, strategy. Three moderators: commitment, feedback, task complexity. Complex is not difficult. Dark side: narrow goals, too many goals, short horizons, risk taking, unethical behaviour, lost intrinsic motivation.");
-    h += cheat("Escalation", "Persist after negative feedback. Drivers: self-justification, biased information processing, consistency norms. Expo 86: 78 million and a 6 million worst-case deficit became 1.5 billion and a 311 million deficit. Temporal model moves from economics to psychology to politics. Contrast with BTOF: persist versus search, reconciled by responsibility, reversibility, size of shortfall and time.");
-    h += cheat("Bacharach", "A theory is a statement of relations among constructs, with assumptions and boundary conditions that make it testable. Four elements: constructs, relations and mechanism, assumptions, boundary conditions. Test: when would this be false? A theory is rejected, never confirmed. Three routes: apply, complete, challenge.");
+    h += cheat("Weber", "Three sources of authority: traditional, charismatic, rational-legal. Bureaucracy is rational-legal authority built into structure. Advantage is predictability and accountability, not efficiency. Formal rationality follows the rule; substantive rationality judges the outcome. The gap is the iron cage.", "S2 · Weber and Simon (Scott 2003)", "weber-simon");
+    h += cheat("Simon", "Bounded rationality: intendedly rational but limited by information, cognition and time. Satisficing stops at the first option above the aspiration level. Organisation simplifies decisions through procedures, training, decision premises and the means-ends chain.", "S2 · Weber and Simon (Scott 2003)", "weber-simon");
+    h += cheat("Institutional theory", "Legitimacy is a survival condition. Formal structure as myth and ceremony. Isomorphism: coercive, mimetic, normative. Decoupling separates the certificate from the work. Optimal distinctiveness balances conformity and differentiation.", "S3 · Meyer and Rowan (1977), plus DiMaggio and Powell (1983)", "institutional");
+    h += cheat("Resource dependence", "Dependence is the flip side of power. Power is the asymmetry between the two directions. Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses: buffer, bridge, co-opt, integrate, political action. Outside-in constraint, against RBV's inside-out VRIO advantage.", "S4 · Pfeffer (2003) on Pfeffer and Salancik (1978)", "rdt");
+    h += cheat("Transaction cost economics", "Boundary set by production cost plus governance cost. Attributes: uncertainty, frequency, asset specificity; specificity is the pivot. The fundamental transformation makes a competitive relation bilateral. ΔC stays positive and shrinks. ΔG can go negative. Integrate when ΔC + ΔG is below zero.", "S5 · Williamson (1981)", "tce");
+    h += cheat("Behavioral theory", "The firm is a coalition, so no single maximand. Quasi-resolution: local rationality, acceptable levels, sequential attention. Uncertainty avoidance via short feedback, negotiated environment, buffers. Problemistic search is motivated, local and biased. Aspiration is a blend of industry average and own past.", "S6 · Cyert (1992) on Cyert and March (1963)", "behavioral");
+    h += cheat("Upper echelons (1984 and 2007)", "Outcomes partially predicted by TMT backgrounds. Proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The team, not the hero. Moderators: discretion, job demands, power distribution, behavioural integration, environmental uncertainty. Mechanism is what saves it from being only a framework.", "S7 · Hambrick and Mason (1984); Hambrick (2007)", "echelons");
+    h += cheat("Attention-based view", "Attention is noticing, encoding, interpreting, and focusing time and effort on issues and answers. Three principles: focus, situated attention, structural distribution. Attention structures: rules, players, positions, resources. Channels carry issues. Moves feed back into structure, so attention is path-dependent.", "S8 · Ocasio (1997)", "abv");
+    h += cheat("Goal setting", "Specific and difficult goals beat do-your-best. Four mechanisms: direction, effort, persistence, strategy. Three moderators: commitment, feedback, task complexity. Complex is not difficult. Dark side: narrow goals, too many goals, short horizons, risk taking, unethical behaviour, lost intrinsic motivation.", "S9 · Locke and Latham (2002)", "goals");
+    h += cheat("Escalation", "Persist after negative feedback. Drivers: self-justification, biased information processing, consistency norms. Expo 86: 78 million and a 6 million worst-case deficit became 1.5 billion and a 311 million deficit. Temporal model moves from economics to psychology to politics. Contrast with BTOF: persist versus search, reconciled by responsibility, reversibility, size of shortfall and time.", "S10 · Staw (1981); Ross and Staw (1986)", "escalation");
+    h += cheat("Bacharach", "A theory is a statement of relations among constructs, with assumptions and boundary conditions that make it testable. Four elements: constructs, relations and mechanism, assumptions, boundary conditions. Test: when would this be false? A theory is rejected, never confirmed. Three routes: apply, complete, challenge.", "S11 · Bacharach (1989)", "theory");
     h += "</div>";
 
     h += '<div class="grid two" style="margin-top:22px">';
@@ -349,8 +318,8 @@
     return h;
   }
 
-  function cheat(t, d) {
-    return '<div class="cheat"><h3>' + t + "</h3><p>" + d + "</p></div>";
+  function cheat(t, d, paper, mod) {
+    return '<div class="cheat"><h3>' + t + '</h3><div class="cheat-paper">' + paper + "</div><p>" + d + '</p><button class="cheat-open" data-nav="module" data-id="' + mod + '">Open module →</button></div>';
   }
 
   /* ---------------- exam practice ---------------- */
@@ -482,7 +451,7 @@
     h += '<div class="k">Practice complete</div>';
     h += '<div class="big">' + score + " / " + total + "</div>";
     h += '<p class="lede" style="margin:8px auto 0">' + pct + " per cent. " + note + "</p>";
-    h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" data-action="practice-restart">Practise again</button><button class="btn ghost" data-nav="home">All modules</button></div>';
+    h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" data-action="practice-restart">Practise again</button><button class="btn ghost" data-nav="cheat">Overview</button></div>';
     h += "</div>";
     return h;
   }
