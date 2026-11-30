@@ -159,7 +159,10 @@
     var title = "Management Theory";
     if (state.view === "module") {
       var m = moduleById(state.moduleId);
-      if (m) title = m.num + ". " + m.title;
+      if (m) {
+        var si = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
+        title = m.steps[si].t;
+      }
     } else if (state.view === "exam") title = state.examTab === "mock" ? "Mock paper" : "Exam";
     else if (state.view === "cheat") title = "Cheat sheet";
     var mt = $("#mobile-title");
@@ -189,6 +192,7 @@
     else if (state.view === "module") html = viewModule(state.moduleId);
     else if (state.view === "exam") html = viewExam();
     else if (state.view === "cheat") html = viewCheat();
+    document.body.classList.toggle("home", state.view === "home");
     app.innerHTML = html;
     syncChrome();
     if (preserve) window.scrollTo(0, y);
@@ -198,61 +202,32 @@
   /* ---------------- home ---------------- */
 
   function viewHome() {
-    var done = totalDone();
-    var all = totalSteps();
-    var complete = MODULES.filter(moduleComplete).length;
-    var best = data.mock.best;
     var h = "";
-    h += '<section class="hero">';
+    h += '<div class="chooser">';
+    h += '<div class="chooser-head">';
     h += '<div class="kicker">UESTC SEM · 管理理论 · Fall 2026</div>';
-    h += "<h1>One small lesson, then one question.</h1>";
-    h += '<p class="lede">Twelve modules. Each module breaks into short steps, and each step teaches one piece and asks one multiple-choice question. Answer it and the step is marked done. Skip it and the correct answer is shown, so you never get stuck.</p>';
-    h += "</section>";
-
-    h += '<div class="facts">';
-    h += fact("Date", "Fri 4 Dec 2026");
-    h += fact("Time", "10:00 to 12:00");
-    h += fact("Venue", "A307, SEM Building");
-    h += fact("Format", "Open book, 5 questions");
-    h += fact("Weight", "40% of the grade");
+    h += "<h1>Choose a module</h1>";
+    h += '<p class="lede">Twelve modules, each broken into short steps. Pick a module, or go straight to the exam.</p>';
     h += "</div>";
 
-    h += '<div class="progress-panel">';
-    h += stat("Steps done", done + '<small> / ' + all + "</small>", all ? done / all : 0, "A step counts when you answer it correctly.");
-    h += stat("Modules complete", complete + '<small> / ' + MODULES.length + "</small>", complete / MODULES.length, "All steps in a module answered correctly.");
-    h += stat("Mock exam best", (best === null || best === undefined ? "Not yet" : best + '<small> / 100</small>'), (best || 0) / 100, "Two hours, five questions.");
+    h += '<div class="choose-grid">';
+    MODULES.forEach(function (m) {
+      var done = moduleDoneCount(m);
+      var complete = done === m.steps.length;
+      var note = complete ? "Complete" : (done ? done + " of " + m.steps.length + " steps" : m.steps.length + " steps");
+      h += '<button class="choose-card' + (complete ? " done" : "") + '" data-nav="module" data-id="' + m.id + '">';
+      h += '<span class="num">' + m.num + "</span>";
+      h += '<span class="ct"><b>' + m.title + "</b><span>" + note + "</span></span>";
+      h += '<span class="cp">' + (complete ? "✓" : "→") + "</span>";
+      h += "</button>";
+    });
     h += "</div>";
 
-    h += '<div class="section-head"><div><h2>The modules</h2><p>Follow the course order. Bacharach is last because he is a checklist, not a theory.</p></div><button class="btn ghost sm" data-nav="exam">See the exam</button></div>';
-    h += '<div class="grid cols">';
-    MODULES.forEach(function (m) { h += moduleCard(m); });
+    h += '<div class="chooser-exam">';
+    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>Five questions, two hours, open book. Read the guide, or sit a full mock paper.</p></div>';
+    h += '<div class="row"><button class="btn ghost" data-nav="exam" data-tab="brief">Exam guide</button><button class="btn" data-nav="exam" data-tab="mock">Mock paper</button></div>';
     h += "</div>";
-
-    h += '<div class="card" style="margin-top:24px">';
-    h += '<div class="spread"><div><h3 style="margin-bottom:4px">Ready to test under time?</h3><p class="muted" style="margin:0;font-size:14px">The mock draws three easy recall questions, one comparison, and one application. Two hours, open book.</p></div><button class="btn teal" data-nav="exam" data-tab="mock">Open the mock exam</button></div>';
     h += "</div>";
-    return h;
-  }
-
-  function fact(k, v) {
-    return '<div class="fact"><span>' + k + "</span><b>" + v + "</b></div>";
-  }
-  function stat(k, v, pct, note) {
-    pct = Math.max(0, Math.min(1, pct || 0));
-    return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="bar"><i style="width:' + Math.round(pct * 100) + '%"></i></div><div class="note" style="margin-top:6px">' + note + "</div></div>";
-  }
-
-  function moduleCard(m) {
-    var done = moduleDoneCount(m);
-    var complete = done === m.steps.length;
-    var h = "";
-    h += '<button class="mod-card ' + (complete ? "done" : "") + '" data-nav="module" data-id="' + m.id + '">';
-    h += '<div class="mod-top"><span class="num">' + m.num + '</span><h3>' + m.title + "</h3></div>";
-    h += "<p>" + m.subtitle + "</p>";
-    h += '<div class="mod-meta">';
-    h += '<span class="pill ' + (m.weight === "High" ? "high" : "mid") + '">' + (m.weight === "High" ? "High yield" : "Core") + "</span>";
-    h += '<span class="pill ' + (complete ? "ok" : "") + '">' + done + " / " + m.steps.length + " steps</span>";
-    h += "</div></button>";
     return h;
   }
 
@@ -264,22 +239,14 @@
     var i = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
     var st = m.steps[i];
     var rec = recOf(id, i);
-    var done = moduleDoneCount(m);
-    var pct = Math.round((done / m.steps.length) * 100);
     var h = "";
 
     h += '<button class="back" data-nav="home">← All modules</button>';
-    h += '<div class="module-head"><span class="num">' + m.num + '</span><div><h1>' + m.title + "</h1><p class=\"sub\">" + m.subtitle + "</p></div></div>";
-    h += '<div class="mod-progress"><span>' + done + " of " + m.steps.length + ' steps done</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-    h += rail(m, i);
-
-    if (i === 0) {
-      h += '<div class="idea"><div class="k">The one idea</div><p>' + m.idea + "</p></div>";
-    }
+    h += '<div class="module-tag">' + m.title + "</div>";
+    h += '<div class="step-meta">Step ' + (i + 1) + " of " + m.steps.length + "</div>";
+    h += '<h1 class="step-title">' + st.t + "</h1>";
 
     h += '<article class="step">';
-    h += '<div class="step-kicker">Step ' + (i + 1) + " of " + m.steps.length + " · learn this, then answer</div>";
-    h += "<h2>" + st.t + "</h2>";
     st.lesson.forEach(function (p) { h += "<p>" + p + "</p>"; });
     if (st.parts && st.parts.length) {
       h += '<div class="parts"><div class="k">The parts</div><ul>';
@@ -293,19 +260,6 @@
     h += stepNav(m, i);
     if (moduleComplete(m)) h += donePanel(m, i);
     return h;
-  }
-
-  function rail(m, cur) {
-    var h = '<div class="step-rail" role="tablist" aria-label="Steps in ' + m.title + '">';
-    m.steps.forEach(function (s, j) {
-      var r = recOf(m.id, j);
-      var cls = "rail-step";
-      if (j === cur) cls += " current";
-      if (r && r.r === "ok") cls += " ok";
-      else if (r) cls += " seen";
-      h += '<button class="' + cls + '" role="tab" aria-selected="' + (j === cur ? "true" : "false") + '" data-nav="module" data-id="' + m.id + '" data-sub="' + j + '" title="' + esc(s.t) + '"><span class="rn">' + (j + 1) + '</span><span class="rt">' + esc(s.t) + "</span></button>";
-    });
-    return h + "</div>";
   }
 
   function questionBlock(m, i, q, rec) {

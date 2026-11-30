@@ -160,6 +160,38 @@ p{margin:0 0 14px}
 .pill.mid{background:var(--teal-soft);border-color:#bcd6d1;color:var(--teal)}
 .pill.ok{background:var(--ok-soft);border-color:#b9d8c3;color:var(--ok)}
 
+/* ---------- chooser (home) ---------- */
+body.home .sidebar,body.home .mobile-bar,body.home .overlay,body.home footer{display:none!important}
+body.home .shell{display:block}
+body.home .main-col{min-height:100vh}
+body.home main{padding:0 0 60px}
+.chooser{padding:54px 0 30px}
+.chooser-head{max-width:620px}
+.chooser-head h1{font-size:clamp(30px,5vw,44px);margin:10px 0 10px}
+.choose-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:10px;margin:26px 0 18px}
+.choose-card{display:flex;align-items:center;gap:12px;text-align:left;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:transform .12s,box-shadow .12s,border-color .12s}
+.choose-card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.choose-card .num{width:28px;height:28px;font-size:12.5px;border-radius:8px}
+.choose-card .ct{flex:1;min-width:0}
+.choose-card .ct b{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.22;color:var(--ink);font-weight:700}
+.choose-card .ct span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.choose-card .cp{font-size:13px;color:var(--muted);flex:none}
+.choose-card.done .num{background:var(--teal)}
+.choose-card.done .cp{color:var(--ok);font-weight:700}
+.chooser-exam{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 22px;margin-top:12px}
+.chooser-exam h2{color:var(--paper);font-size:19px;margin:3px 0 4px}
+.chooser-exam p{margin:0;font-size:13.5px;color:#c9d2db;max-width:52ch}
+.chooser-exam .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a9b7c5;font-weight:700}
+.chooser-exam .btn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.chooser-exam .btn.ghost{background:transparent;border-color:#546274;color:#f2f5f8}
+.chooser-exam .btn.ghost:hover{background:#26313d}
+@media(max-width:640px){.chooser{padding:26px 0 16px}.choose-grid{grid-template-columns:1fr}.chooser-exam{padding:16px}}
+
+/* ---------- step header ---------- */
+.module-tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:8px 0 3px}
+.step-meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.step-title{font-size:clamp(24px,4vw,34px);line-height:1.13;margin:5px 0 16px;letter-spacing:-.02em}
+
 /* ---------- module ---------- */
 .back{border:0;background:none;color:var(--muted);font-size:12.5px;padding:0;margin-bottom:6px}
 .back:hover{color:var(--ink)}
