@@ -4,7 +4,7 @@
 
   var MODULES = window.MODULES || [];
   var EXAM = window.EXAM || { easy: [], compare: [], apply: [] };
-  var KEY = "mt_steps_v1";
+  var KEY = "mt_steps_v2";
   var MOCK_SECONDS = 120 * 60;
 
   var data = load();
@@ -207,7 +207,7 @@
     h += '<div class="chooser-head">';
     h += '<div class="kicker">UESTC SEM · 管理理论 · Fall 2026</div>';
     h += "<h1>Choose a module</h1>";
-    h += '<p class="lede">Twelve modules, each broken into short steps. Pick a module, or go straight to the exam.</p>';
+    h += '<p class="lede">Eleven modules, one per paper, each broken into short steps. Pick a module, or go straight to the exam.</p>';
     h += "</div>";
 
     h += '<div class="choose-grid">';
@@ -359,11 +359,11 @@
 
     h += '<div class="section-head" style="margin-top:30px"><div><h2>The six questions he read out</h2><p>These are the best guide to the real paper. Each one opens the module that teaches it.</p></div></div>';
     h += '<div class="qmap">';
-    h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Module 4", "institutional");
-    h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber · Module 2", "weber");
+    h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Module 3", "institutional");
+    h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber and Simon · Module 2", "weber-simon");
     h += qrow(3, "Why do specific and difficult goals improve performance?", "Easy · Goal setting · Module 10", "goals");
-    h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Module 6", "tce");
-    h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Modules 8 and 9", "echelons");
+    h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Module 5", "tce");
+    h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Modules 7, 8 and 9", "echelons");
     h += qrow(6, "Apply a theory to your own research programme.", "Open · Any theory", "abv");
     h += "</div>";
 
@@ -407,7 +407,7 @@
     h += cheat("Resource dependence", "Dependence is the flip side of power. Power is the asymmetry between the two directions. Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses: buffer, bridge, co-opt, integrate, political action. Outside-in constraint, against RBV's inside-out VRIO advantage.");
     h += cheat("Transaction cost economics", "Boundary set by production cost plus governance cost. Attributes: uncertainty, frequency, asset specificity; specificity is the pivot. The fundamental transformation makes a competitive relation bilateral. ΔC stays positive and shrinks. ΔG can go negative. Integrate when ΔC + ΔG is below zero.");
     h += cheat("Behavioral theory", "The firm is a coalition, so no single maximand. Quasi-resolution: local rationality, acceptable levels, sequential attention. Uncertainty avoidance via short feedback, negotiated environment, buffers. Problemistic search is motivated, local and biased. Aspiration is a blend of industry average and own past.");
-    h += cheat("Upper echelons", "Outcomes partially predicted by TMT backgrounds. Proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The team, not the hero. Moderators: discretion, job demands, power distribution, behavioural integration, environmental uncertainty. Mechanism is what saves it from being only a framework.");
+    h += cheat("Upper echelons (1984 and 2007)", "Outcomes partially predicted by TMT backgrounds. Proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The team, not the hero. Moderators: discretion, job demands, power distribution, behavioural integration, environmental uncertainty. Mechanism is what saves it from being only a framework.");
     h += cheat("Attention-based view", "Attention is noticing, encoding, interpreting, and focusing time and effort on issues and answers. Three principles: focus, situated attention, structural distribution. Attention structures: rules, players, positions, resources. Channels carry issues. Moves feed back into structure, so attention is path-dependent.");
     h += cheat("Goal setting", "Specific and difficult goals beat do-your-best. Four mechanisms: direction, effort, persistence, strategy. Three moderators: commitment, feedback, task complexity. Complex is not difficult. Dark side: narrow goals, too many goals, short horizons, risk taking, unethical behaviour, lost intrinsic motivation.");
     h += cheat("Escalation", "Persist after negative feedback. Drivers: self-justification, biased information processing, consistency norms. Expo 86: 78 million and a 6 million worst-case deficit became 1.5 billion and a 311 million deficit. Temporal model moves from economics to psychology to politics. Contrast with BTOF: persist versus search, reconciled by responsibility, reversibility, size of shortfall and time.");
