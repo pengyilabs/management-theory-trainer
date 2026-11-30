@@ -1,147 +1,6 @@
-/* Teaching content, part B: modules 6 to 11. */
+/* Teaching content, part B: modules 7 to 12. */
 window.MODULES = (window.MODULES || []).concat(
 [
-  {
-    "id": "behavioral",
-    "num": 6,
-    "paper": "S6 · Cyert and March",
-    "title": "Behavioral theory of the firm",
-    "subtitle": "Coalitions, quasi-resolution, uncertainty, and problemistic search",
-    "short": "Behavioral theory",
-    "weight": "High",
-    "idea": "The firm is a coalition of subunits with conflicting goals, so it cannot maximise one objective. It satisfies, sequences attention, avoids uncertainty, and searches near its current solution.",
-    "steps": [
-      {
-        "t": "The firm is a coalition",
-        "lesson": [
-          "Cyert and March challenge the economic picture of the firm as a unitary actor maximising profit. An organisation is a coalition of participants: departments, managers, employees, shareholders, suppliers, customers, sometimes regulators or the media. Each has its own goals, and the goals are only partly compatible.",
-          "There is therefore no single maximand. Goals are the outcome of a political process, and they change when participants enter or leave. His example: a manager whose goal was market share is replaced by one whose goal is profit, and the objective function changes without anything changing in the environment.",
-          "The football case makes it concrete. A star player wants to play every match. The coach wants to choose on form and tactics. The club can sell the player, let the coach go, or accommodate both. The third option is what happened. None of the three maximises anything. Conflict inside a coalition is not resolved, it is contained."
-        ],
-        "parts": [
-          "<b>Coalition:</b> departments, managers, employees, owners, suppliers, customers.",
-          "<b>Partly conflicting goals:</b> the goals coexist, they do not merge.",
-          "<b>No single maximand:</b> profit cannot stand in for everything.",
-          "<b>Goals are political:</b> they shift when participants change."
-        ],
-        "q": {
-          "q": "Why can the firm not maximise a single objective, according to Cyert and March?",
-          "opts": [
-            "Because goals are set by the market",
-            "Because the firm is a coalition with partly conflicting goals",
-            "Because managers are irrational",
-            "Because contracts are incomplete"
-          ],
-          "a": 1,
-          "why": "The coalition has no shared maximand. Goals are the outcome of a political process among participants with different priorities."
-        }
-      },
-      {
-        "t": "Quasi-resolution of conflict",
-        "lesson": [
-          "The first relational concept has three mechanisms working together. Local rationality: each department reasons rationally about its own goal, so production optimises cost, sales optimises revenue, finance optimises cash. Their goals are not wrong, they are local.",
-          "Acceptable-level decision rules: because the goals cannot all be maximised, the organisation looks for an outcome that clears each subunit's minimum rather than an optimum for any one of them.",
-          "Sequential attention: the organisation attends to one goal at a time, in order, and the order shifts as problems arise. This is why a firm can spend a year cutting costs and then, after a quality crisis, spend the next year on quality. It did not change its mind about the trade-off. Attention moved."
-        ],
-        "parts": [
-          "<b>Local rationality:</b> each unit is rational about its own goal.",
-          "<b>Acceptable levels:</b> clear every subunit's minimum, do not maximise one.",
-          "<b>Sequential attention:</b> one goal at a time, with the order set by problems.",
-          "<b>The name:</b> conflict is quasi-resolved, which means contained rather than solved."
-        ],
-        "fig": "<svg viewBox='0 0 660 180' role='img' aria-label='Quasi-resolution of conflict'>\n        <defs><marker id='b1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5d6875'/></marker></defs>\n        <rect x='10' y='20' width='186' height='46' rx='8' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='24' y='40' font-size='11' font-weight='700' fill='#1b2430'>Local rationality</text>\n        <text x='24' y='56' font-size='10' fill='#5d6875'>each unit optimises its own goal</text>\n\n        <rect x='10' y='76' width='186' height='46' rx='8' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='24' y='96' font-size='11' font-weight='700' fill='#1b2430'>Acceptable levels</text>\n        <text x='24' y='112' font-size='10' fill='#5d6875'>clear every minimum, not one max</text>\n\n        <rect x='10' y='132' width='186' height='40' rx='8' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='24' y='156' font-size='11' font-weight='700' fill='#1b2430'>Sequential attention</text>\n\n        <path d='M200 43 L262 80' stroke='#5d6875' stroke-width='1.2' marker-end='url(#b1)'/>\n        <path d='M200 99 L262 96' stroke='#5d6875' stroke-width='1.2' marker-end='url(#b1)'/>\n        <path d='M200 152 L262 112' stroke='#5d6875' stroke-width='1.2' marker-end='url(#b1)'/>\n\n        <rect x='268' y='58' width='170' height='82' rx='9' fill='#e2efec' stroke='#0e5a54'/>\n        <text x='353' y='86' font-size='12' font-weight='700' fill='#0b4540' text-anchor='middle'>Conflict contained</text>\n        <text x='353' y='106' font-size='10.5' fill='#33404f' text-anchor='middle'>the coalition keeps going</text>\n        <text x='353' y='124' font-size='10.5' fill='#33404f' text-anchor='middle'>without agreeing on one goal</text>\n\n        <path d='M442 99 L508 99' stroke='#5d6875' stroke-width='1.2' marker-end='url(#b1)'/>\n        <rect x='514' y='58' width='138' height='82' rx='9' fill='#1b2430'/>\n        <text x='583' y='86' font-size='11.5' font-weight='700' fill='#f5f1e8' text-anchor='middle'>Satisfying</text>\n        <text x='583' y='106' font-size='10.5' fill='#c9d2db' text-anchor='middle'>outcomes above</text>\n        <text x='583' y='122' font-size='10.5' fill='#c9d2db' text-anchor='middle'>every minimum</text>\n      </svg>",
-        "q": {
-          "q": "Which of these is one of the three mechanisms of quasi-resolution?",
-          "opts": [
-            "Sequential attention",
-            "Asset specificity",
-            "Mimetic isomorphism",
-            "Discounting future cash"
-          ],
-          "a": 0,
-          "why": "The three are local rationality, acceptable-level rules and sequential attention. The others belong to TCE and institutional theory."
-        }
-      },
-      {
-        "t": "Uncertainty avoidance, and the difference from risk",
-        "lesson": [
-          "Risk describes a situation where you know the probability distribution of outcomes even if you do not know the outcome. His attendance gamble: eleven sessions, roll taken twice at random, so skipping one gives a 2 in 11 chance of being caught, about 18 per cent. You know the distribution, so the decision is about how much risk to accept.",
-          "Uncertainty is different: the distribution itself is unknown. A new virus whose transmission route is not understood, or a digital transformation whose success depends on which executives remain. You cannot assign probabilities because you do not know the state space.",
-          "Organisations will usually take risk, because without risk there is no business. They are less willing to operate under high uncertainty, because the probability of eventual failure cannot be bounded. So they convert uncertainty into risk or avoid it. Cyert and March give mechanisms. Shorten the feedback cycle: monthly reporting, quarterly targets, staged investment, two-week releases. Negotiate the environment: long-term contracts, alliances, lobbying. Buffer: inventory, reserve capacity, slack. The cost is short-termism. If a professor is evaluated every year on papers published, the rational response is one or two papers a year, which selects against the five-year project. His line: one hundred bad papers do not sum up to one good paper."
-        ],
-        "parts": [
-          "<b>Risk:</b> the distribution is known, so probabilities can be assigned.",
-          "<b>Uncertainty:</b> the distribution itself is unknown.",
-          "<b>Conversion:</b> shorten feedback, negotiate the environment, buffer.",
-          "<b>The cost:</b> short-termism, which selects against long projects."
-        ],
-        "q": {
-          "q": "Risk differs from uncertainty because risk...",
-          "opts": [
-            "has a known probability distribution",
-            "cannot be measured",
-            "only exists in markets",
-            "always leads to escalation"
-          ],
-          "a": 0,
-          "why": "With risk you know the distribution. With uncertainty the distribution itself is unknown, so you cannot assign probabilities."
-        }
-      },
-      {
-        "t": "Problemistic search and learning",
-        "lesson": [
-          "Problemistic search has three properties. It is motivated: triggered by a problem, normally performance below the aspiration level. A comfortable firm does not search. It is simple-minded: it begins near the current solution rather than scanning the whole space. It is biased: what managers look for depends on their training and experience.",
-          "His running example was a rejected paper. The first response is not to rethink the research programme but to submit the same paper, or a slightly modified one, to another journal. Only after repeated failure does search move further away. The sequence predicts escalation: local search keeps the organisation in a failing neighbourhood until accumulated failure forces distant search.",
-          "Learning is three rules. Goals adapt after performance. Attention rules adapt, so the organisation attends to goals it can see itself reaching. Search rules adapt, so a search that worked is repeated and one that failed is eventually abandoned. The aspiration level is a blend of the industry average and the organisation's own past performance, weighted toward recent experience."
-        ],
-        "parts": [
-          "<b>Motivated:</b> triggered by performance below aspiration.",
-          "<b>Simple-minded:</b> starts near the current solution.",
-          "<b>Biased:</b> shaped by the training and experience of the searcher.",
-          "<b>Learning:</b> goals, attention and search rules all adapt after results."
-        ],
-        "fig": "<svg viewBox='0 0 660 200' role='img' aria-label='Problemistic search loop'>\n        <defs><marker id='b2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5d6875'/></marker></defs>\n        <rect x='8' y='18' width='172' height='54' rx='9' fill='#f7ebd3' stroke='#d9b26a'/>\n        <text x='94' y='40' font-size='11' font-weight='700' fill='#7a4d0b' text-anchor='middle'>Below aspiration</text>\n        <text x='94' y='58' font-size='10' fill='#8a5a10' text-anchor='middle'>a problem appears</text>\n\n        <rect x='216' y='18' width='172' height='54' rx='9' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='302' y='40' font-size='11' font-weight='700' fill='#1b2430' text-anchor='middle'>Search nearby</text>\n        <text x='302' y='58' font-size='10' fill='#5d6875' text-anchor='middle'>the same paper, another journal</text>\n\n        <rect x='424' y='18' width='172' height='54' rx='9' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='510' y='40' font-size='11' font-weight='700' fill='#1b2430' text-anchor='middle'>Works?</text>\n        <text x='510' y='58' font-size='10' fill='#5d6875' text-anchor='middle'>above the aspiration again</text>\n\n        <path d='M184 45 L211 45' stroke='#5d6875' stroke-width='1.3' marker-end='url(#b2)'/>\n        <path d='M392 45 L419 45' stroke='#5d6875' stroke-width='1.3' marker-end='url(#b2)'/>\n\n        <rect x='424' y='112' width='172' height='54' rx='9' fill='#e2efec' stroke='#0e5a54'/>\n        <text x='510' y='134' font-size='11' font-weight='700' fill='#0b4540' text-anchor='middle'>Adopt, raise aspiration</text>\n        <text x='510' y='152' font-size='10' fill='#33404f' text-anchor='middle'>keep the search rule that worked</text>\n        <path d='M510 76 L510 107' stroke='#0e5a54' stroke-width='1.3' marker-end='url(#b2)'/>\n        <text x='520' y='94' font-size='10' fill='#0e5a54'>yes</text>\n\n        <path d='M510 166 C 400 190, 302 190, 302 78' stroke='#96392f' stroke-width='1.3' fill='none' marker-end='url(#b2)'/>\n        <text x='340' y='188' font-size='10' fill='#96392f'>no: search further, and search rules slowly change</text>\n      </svg>",
-        "q": {
-          "q": "Problemistic search is...",
-          "opts": [
-            "motivated, local and biased",
-            "random and exhaustive",
-            "driven by slack resources",
-            "always distant from the current solution"
-          ],
-          "a": 0,
-          "why": "It is triggered by underperformance, starts near the current solution and is shaped by the searcher's experience. That is why firms stay in a failing neighbourhood too long."
-        }
-      }
-    ],
-    "terms": [
-      [
-        "Coalition",
-        "The subunits and stakeholders that make up the firm, with partly conflicting goals."
-      ],
-      [
-        "Quasi-resolution of conflict",
-        "Local rationality, acceptable-level decision rules, and sequential attention."
-      ],
-      [
-        "Sequential attention",
-        "Attending to one goal at a time, with the order shifting as problems arise."
-      ],
-      [
-        "Uncertainty avoidance",
-        "Shortening feedback, negotiating the environment, or buffering so prediction matters less."
-      ],
-      [
-        "Problemistic search",
-        "Search triggered by underperformance, local to the current solution and biased by experience."
-      ],
-      [
-        "Aspiration level",
-        "A blend of industry average and own past performance that defines success."
-      ]
-    ],
-    "hook": "BTOF versus goal setting: goals as an outcome of a coalition versus goals as a performance lever. Name the shared vocabulary first, then the different mechanism."
-  },
   {
     "id": "echelons",
     "num": 7,
@@ -879,6 +738,175 @@ window.MODULES = (window.MODULES || []).concat(
       ]
     ],
     "hook": "Escalation versus BTOF is a comparison waiting to happen. Agree on the trigger, disagree on the response, then list the conditions that decide between them."
+  },
+  {
+    "id": "theory",
+    "num": 12,
+    "paper": "S11 · Bacharach (1989)",
+    "title": "Organizational theory: what counts as a theory",
+    "subtitle": "Bacharach's criteria, and why he is a checklist rather than a theory",
+    "short": "Organizational theory",
+    "weight": "Medium",
+    "idea": "A theory is a statement of relations among constructs, with assumptions and boundary conditions that make it testable. Bacharach is not a theory of organisation. He is the test you apply to the other eleven.",
+    "steps": [
+      {
+        "t": "What a theory is",
+        "lesson": [
+          "Bacharach (1989, p. 496) defines a theory as a statement of relations among concepts within a set of boundary assumptions and constraints. The course uses that sentence as a tool, not as a quotation to recite. It has four parts, and you should be able to point to each one in any theory you read.",
+          "The four parts are the constructs, the relations and the mechanism that connects them, the assumptions the argument quietly relies on, and the boundary conditions that say where it should hold. A theory without a mechanism is only a correlation. A theory without boundary conditions is only an opinion.",
+          "The professor was explicit that this is not one of the theories of the course. It is something to have in mind. When an exam question says 'evaluate' or 'is this a theory', this is the checklist you run."
+        ],
+        "parts": [
+          "<b>Constructs:</b> the things the theory talks about, defined precisely enough to be observed.",
+          "<b>Relations and mechanism:</b> not just that X and Y move together, but why X produces Y.",
+          "<b>Assumptions:</b> the premises underneath, such as bounded rationality or the desire to survive.",
+          "<b>Boundary conditions:</b> where the claim should hold, and where it should not."
+        ],
+        "fig": "<svg viewBox='0 0 660 210' role='img' aria-label='The four elements of a theory'>\n        <rect x='252' y='76' width='156' height='58' rx='10' fill='#1b2430'/>\n        <text x='330' y='100' font-size='12.5' font-weight='700' fill='#f5f1e8' text-anchor='middle'>A theory</text>\n        <text x='330' y='120' font-size='10' fill='#c9d2db' text-anchor='middle'>a testable statement</text>\n\n        <rect x='170' y='8' width='320' height='44' rx='8' fill='#e2efec' stroke='#0e5a54'/>\n        <text x='330' y='26' font-size='11' font-weight='700' fill='#0b4540' text-anchor='middle'>Constructs</text>\n        <text x='330' y='42' font-size='10' fill='#33404f' text-anchor='middle'>the things it talks about</text>\n\n        <rect x='6' y='86' width='220' height='60' rx='8' fill='#f7ebd3' stroke='#d9b26a'/>\n        <text x='116' y='108' font-size='11' font-weight='700' fill='#7a4d0b' text-anchor='middle'>Relations and mechanism</text>\n        <text x='116' y='126' font-size='10' fill='#8a5a10' text-anchor='middle'>why X produces Y</text>\n\n        <rect x='434' y='86' width='220' height='60' rx='8' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='544' y='108' font-size='11' font-weight='700' fill='#1b2430' text-anchor='middle'>Assumptions</text>\n        <text x='544' y='126' font-size='10' fill='#5d6875' text-anchor='middle'>the premises underneath</text>\n\n        <rect x='170' y='158' width='320' height='44' rx='8' fill='#fbf8f1' stroke='#b9ae99'/>\n        <text x='330' y='176' font-size='11' font-weight='700' fill='#1b2430' text-anchor='middle'>Boundary conditions</text>\n        <text x='330' y='192' font-size='10' fill='#5d6875' text-anchor='middle'>where it holds, and where it fails</text>\n\n        <line x1='330' y1='52' x2='330' y2='72' stroke='#0e5a54' stroke-width='1.4'/>\n        <line x1='226' y1='116' x2='248' y2='108' stroke='#a96e14' stroke-width='1.4'/>\n        <line x1='434' y1='108' x2='412' y2='108' stroke='#5d6875' stroke-width='1.4'/>\n        <line x1='330' y1='138' x2='330' y2='154' stroke='#5d6875' stroke-width='1.4'/>\n      </svg>",
+        "q": {
+          "q": "Which of these is not one of Bacharach's four elements of a theory?",
+          "opts": [
+            "Constructs",
+            "Mechanisms",
+            "Sample size",
+            "Boundary conditions"
+          ],
+          "a": 2,
+          "why": "Sample size is an empirical design choice. The four elements are constructs, relations and mechanisms, assumptions, and boundary conditions."
+        }
+      },
+      {
+        "t": "The test he actually applies",
+        "lesson": [
+          "The practical test is two questions. When would this be false? And what would you observe if it were true? If you cannot answer the first, you have a vocabulary. If you cannot answer the second, you have an opinion.",
+          "His everyday example makes the difference concrete. 'People buy things they like' is not a theory. 'People buy the option they expect to regret least, which is why they prefer a guaranteed small loss to a probable large one' is closer: it names a mechanism, assumes people anticipate regret, and predicts something you can check, including the case where the prediction fails.",
+          "Falsifiability follows from this. A theory can be rejected, never confirmed. If you derive hypotheses from a theory and every hypothesis is supported, the most you can say is that the findings are consistent with the theory's predictions. You cannot say the theory is true."
+        ],
+        "parts": [
+          "<b>Question one:</b> when would this be false?",
+          "<b>Question two:</b> what would you observe if it were true?",
+          "<b>No mechanism:</b> you have a vocabulary, not a theory.",
+          "<b>No observable prediction:</b> you have an opinion, not a theory."
+        ],
+        "q": {
+          "q": "Which statement matches the course's view of falsifiability?",
+          "opts": [
+            "Enough supporting studies can confirm a theory",
+            "A theory can be rejected but never confirmed",
+            "Falsifiability means the theory is false",
+            "Only quantitative theories can be falsified"
+          ],
+          "a": 1,
+          "why": "Support means the findings are consistent with the theory. It does not prove the theory. The theory can only be rejected."
+        }
+      },
+      {
+        "t": "Constructs, variables, propositions, hypotheses",
+        "lesson": [
+          "Both a proposition and a hypothesis state a relation among concepts. The difference is what the relation is made of. A hypothesis relates variables that can be measured. A proposition relates constructs, which are abstract and cannot be observed directly.",
+          "In an empirical paper you write hypotheses and test them. In a conceptual or review paper, especially in the Academy of Management Review tradition, you see propositions, because the purpose is to build or extend theory rather than to test it. The institutional theory papers in this course are full of propositions for exactly that reason.",
+          "A construct is abstract. Uncertainty is the example he kept returning to: everybody uses the word, but it has no single measurement. A variable is the measurable, operationalised form. The step from construct to variable is operationalisation, and it is where a lot of research quality is decided."
+        ],
+        "parts": [
+          "<b>Construct:</b> abstract, not directly observable, such as uncertainty or legitimacy.",
+          "<b>Variable:</b> the measurable, operationalised form of a construct.",
+          "<b>Proposition:</b> a relation among constructs, used in theory-building.",
+          "<b>Hypothesis:</b> a relation among measurable variables, used in testing."
+        ],
+        "q": {
+          "q": "A hypothesis differs from a proposition because a hypothesis...",
+          "opts": [
+            "relates measurable variables",
+            "is always true",
+            "contains no assumptions",
+            "cannot be tested"
+          ],
+          "a": 0,
+          "why": "A hypothesis relates measurable variables. A proposition relates abstract constructs, which is why theory-building papers use propositions."
+        }
+      },
+      {
+        "t": "Two criteria and three routes to a contribution",
+        "lesson": [
+          "A good theory has to be falsifiable and useful. Utility matters because this is a business school: the constructs should speak to management, and the more areas the theory can be applied to, the more universal and the better it is.",
+          "There are three routes to a theoretical contribution, and they sit on a continuum from incremental to radical. First, apply an existing theory to a new context. Second, complete the theory by adding a dimension, a mechanism, or a boundary condition. Third, challenge or relax an assumption.",
+          "He illustrated each route with his own work. Applying resource dependence theory to disaster relief exposed a gap: some local organisations with fewer resources performed better than the large, well-funded ones. Splitting uncertainty into state and response uncertainty completed the theory. The one-person AI company, one person plus virtual workers, challenges assumptions about employees, hierarchy and coordination costs that most organisation theories were built on."
+        ],
+        "parts": [
+          "<b>Apply:</b> borrow the mechanism in a new setting.",
+          "<b>Complete:</b> add a dimension, mechanism or boundary condition.",
+          "<b>Challenge:</b> attack an assumption, the richest but most demanding route.",
+          "<b>Two criteria:</b> falsifiable and useful."
+        ],
+        "q": {
+          "q": "Splitting uncertainty into state and response uncertainty is which route to a contribution?",
+          "opts": [
+            "Apply",
+            "Complete",
+            "Challenge",
+            "None of them"
+          ],
+          "a": 1,
+          "why": "Adding a dimension to an existing construct completes the theory. Applying it to a new setting would be the first route."
+        }
+      },
+      {
+        "t": "Not a theory: how to use it in the exam",
+        "lesson": [
+          "The professor said it directly: Bacharach is not one of the theories, it is something to have in mind. That distinction is examinable. If a question asks you to explain institutional theory, do not spend a paragraph on Bacharach. If a question asks whether upper echelons is really a theory, or asks you to evaluate an argument, Bacharach is exactly what you need.",
+          "Use it as a checklist with three moves. Name the constructs and check that they are defined. Name the mechanism and check that it is more than a correlation. Name the boundary conditions and check that the theory says where it stops.",
+          "The habits to avoid are equally clear. Do not write that a theory is confirmed. Do not treat a construct as a variable without saying how it was operationalised. Do not offer a list of generic weaknesses when the question asks for a critique. One assumption, one case where it fails, one repair."
+        ],
+        "parts": [
+          "<b>Not a theory:</b> a standard for judging theories, not a rival to them.",
+          "<b>Three moves:</b> constructs, mechanism, boundary conditions.",
+          "<b>In a critique:</b> one assumption, a failing case, a repair.",
+          "<b>Language:</b> consistent with, not confirmed."
+        ],
+        "q": {
+          "q": "How should you treat Bacharach in the exam?",
+          "opts": [
+            "As one of the substantive theories to apply to a case",
+            "As a checklist for judging a theory, not as a theory of organisation",
+            "As a theory of bureaucracy",
+            "As an empirical finding about universities"
+          ],
+          "a": 1,
+          "why": "He said it is not a theory but something to have in mind. Use it when a question asks you to evaluate or to say what counts as a theory."
+        }
+      }
+    ],
+    "terms": [
+      [
+        "Theory",
+        "A statement of relations among constructs, with assumptions and boundary conditions that make it testable."
+      ],
+      [
+        "Construct",
+        "An abstract concept that cannot be observed directly, such as uncertainty or legitimacy."
+      ],
+      [
+        "Variable",
+        "The measurable, operationalised form of a construct."
+      ],
+      [
+        "Proposition",
+        "A statement relating abstract constructs, typical of theory-building papers."
+      ],
+      [
+        "Hypothesis",
+        "A testable statement relating measurable variables."
+      ],
+      [
+        "Falsifiability",
+        "A theory can be rejected, never confirmed. It must forbid some observation."
+      ],
+      [
+        "Boundary conditions",
+        "The situations in which the theory is claimed to hold, and where it stops predicting."
+      ]
+    ],
+    "hook": "The professor said Bacharach is not a theory, something to have in mind. If a question asks what counts as a theory, or asks you to evaluate one, this is the checklist."
   }
 ]
 );

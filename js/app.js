@@ -4,7 +4,7 @@
 
   var MODULES = window.MODULES || [];
   var EXAM = window.EXAM || { easy: [], compare: [], apply: [] };
-  var KEY = "mt_steps_v2";
+  var KEY = "mt_steps_v3";
   var MOCK_SECONDS = 120 * 60;
 
   var data = load();
@@ -207,7 +207,7 @@
     h += '<div class="chooser-head">';
     h += '<div class="kicker">UESTC SEM · 管理理论 · Fall 2026</div>';
     h += "<h1>Choose a module</h1>";
-    h += '<p class="lede">Eleven modules, one per paper, each broken into short steps. Pick a module, or go straight to the exam.</p>';
+    h += '<p class="lede">Twelve modules. The introduction opens the black box, ten modules cover the theories, and Bacharach closes with the test for what counts as a theory.</p>';
     h += "</div>";
 
     h += '<div class="choose-grid">';
