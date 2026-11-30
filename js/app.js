@@ -187,7 +187,7 @@
     var h = "";
     h += '<button class="back" data-nav="topics">← All topics</button>';
     h += '<div class="module-head"><span class="num">' + m.num + '</span><div><h1>' + m.title + "</h1><p class=\"sub\">" + m.subtitle + "</p></div></div>";
-    h += '<div class="row" style="margin:-6px 0 16px">';
+    h += '<div class="row" style="margin:0 0 10px">';
     h += '<span class="pill ' + (m.weight === "High" ? "high" : "mid") + '">' + (m.weight === "High" ? "High yield" : "Core") + "</span>";
     if (data.taught[id]) h += '<span class="pill ok">Marked as taught</span>';
     h += "</div>";
