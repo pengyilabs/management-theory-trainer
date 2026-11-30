@@ -207,7 +207,7 @@
     h += '<div class="chooser-head">';
     h += '<div class="kicker">UESTC SEM · 管理理论 · Fall 2026</div>';
     h += "<h1>Choose a module</h1>";
-    h += '<p class="lede">Twelve modules. The introduction opens the black box, ten modules cover the theories, and Bacharach closes with the test for what counts as a theory.</p>';
+    h += '<p class="lede">Twelve modules in the order the sessions covered them. The introduction and Bacharach’s organizational theory come first, then the ten theories.</p>';
     h += "</div>";
 
     h += '<div class="choose-grid">';
@@ -359,11 +359,11 @@
 
     h += '<div class="section-head" style="margin-top:30px"><div><h2>The six questions he read out</h2><p>These are the best guide to the real paper. Each one opens the module that teaches it.</p></div></div>';
     h += '<div class="qmap">';
-    h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Module 3", "institutional");
-    h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber and Simon · Module 2", "weber-simon");
-    h += qrow(3, "Why do specific and difficult goals improve performance?", "Easy · Goal setting · Module 10", "goals");
-    h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Module 5", "tce");
-    h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Modules 7, 8 and 9", "echelons");
+    h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Module 4", "institutional");
+    h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber and Simon · Module 3", "weber-simon");
+    h += qrow(3, "Why do specific and difficult goals improve performance?", "Easy · Goal setting · Module 11", "goals");
+    h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Module 6", "tce");
+    h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Modules 8, 9 and 10", "echelons");
     h += qrow(6, "Apply a theory to your own research programme.", "Open · Any theory", "abv");
     h += "</div>";
 
