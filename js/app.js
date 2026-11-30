@@ -7,7 +7,7 @@
   var KEY = "mt_steps_v3";
 
   var data = load();
-  var state = { view: "home", moduleId: null, step: 0, examTab: "brief" };
+  var state = { view: "home", moduleId: null, step: 0 };
   var practice = { order: [], idx: 0, answers: {}, filter: "All", done: false };
 
   function load() {
@@ -79,7 +79,7 @@
 
   /* ---------------- navigation ---------------- */
 
-  function navigate(view, id, sub, tab) {
+  function navigate(view, id, sub) {
     if (view === "module") {
       var m = moduleById(id);
       if (!m) return;
@@ -89,8 +89,7 @@
       else state.step = Math.max(0, Math.min(+sub, m.steps.length - 1));
     } else {
       state.view = view;
-      if (view === "exam") state.examTab = tab || "brief";
-      if (view === "exam" && state.examTab === "practice") ensurePractice();
+      if (view === "exam") ensurePractice();
     }
     closeMenu();
     render(false);
@@ -150,7 +149,7 @@
         var si = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
         title = m.steps[si].t;
       }
-    } else if (state.view === "exam") title = state.examTab === "practice" ? "Exam practice" : "Exam";
+    } else if (state.view === "exam") title = "Exam practice";
     else if (state.view === "cheat") title = "Cheat sheet";
     var mt = $("#mobile-title");
     if (mt) mt.textContent = title;
@@ -210,8 +209,8 @@
     h += "</div>";
 
     h += '<div class="chooser-exam">';
-    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>Five questions, two hours, open book. Read the guide, or practise with exam-style questions.</p></div>';
-    h += '<div class="row"><button class="btn ghost" data-nav="exam" data-tab="brief">Exam guide</button><button class="btn" data-nav="exam" data-tab="practice">Practice questions</button></div>';
+    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>' + PRACTICE.length + ' exam-style questions. Answer, then read why it is right or wrong, which theory it belongs to, and the idea behind it.</p></div>';
+    h += '<div class="row"><button class="btn" data-nav="exam">Start practising</button></div>';
     h += "</div>";
     h += "</div>";
     return h;
@@ -299,7 +298,7 @@
     h += '<div class="hook" style="margin:14px 0"><div class="k">How he asks it</div><p>' + m.hook + "</p></div>";
     h += '<div class="row">';
     if (nm) h += '<button class="btn primary" data-nav="module" data-id="' + nm.id + '">Next module: ' + nm.title + " →</button>";
-    h += '<button class="btn teal" data-nav="exam" data-tab="practice">Practise exam questions</button>';
+    h += '<button class="btn teal" data-nav="exam">Practise exam questions</button>';
     h += '<button class="btn ghost" data-nav="home">All modules</button>';
     h += "</div></div>";
     return h;
@@ -308,73 +307,7 @@
   /* ---------------- exam ---------------- */
 
   function viewExam() {
-    var h = "";
-    h += '<div class="kicker">Five questions, two hours, open book</div>';
-    h += "<h1>The exam</h1>";
-    h += '<p class="lede">From the official notice and his briefing in the final class. The same material sits inside each module, one step at a time.</p>';
-    h += '<div class="tabs" role="tablist">';
-    h += tabBtn("brief", "What he asks", state.examTab === "brief");
-    h += tabBtn("practice", "Practice", state.examTab === "practice");
-    h += "</div>";
-    h += state.examTab === "practice" ? examPractice() : examBrief();
-    return h;
-  }
-
-  function tabBtn(key, label, on) {
-    return '<button class="tab' + (on ? " active" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-action="exam-tab" data-tab="' + key + '">' + label + "</button>";
-  }
-
-  function examBrief() {
-    var h = "";
-    h += '<div class="bp-hero">';
-    h += '<div class="card"><h2 style="font-size:20px">The paper</h2><table class="format-table">';
-    h += row("Date", "Friday 4 December 2026");
-    h += row("Time", "10:00 to 12:00, two hours");
-    h += row("Venue", "A307, SEM Building");
-    h += row("Format", "Open book. Books and notes allowed. Laptops and PADs are not.");
-    h += row("Questions", "Five, each worth 20 per cent");
-    h += row("Mix", "Three direct recall questions, one comparison or critical analysis, one open application");
-    h += row("Course weight", "40 per cent of the final grade");
-    h += "</table></div>";
-
-    h += '<div class="card"><h2 style="font-size:20px">In his words</h2>';
-    h += '<p style="font-family:var(--serif);font-size:17px;line-height:1.55">“You can bring any other books that you want.”</p>';
-    h += '<p style="font-family:var(--serif);font-size:17px;line-height:1.55">“You have to organize your answer in your own way.”</p>';
-    h += '<p class="small muted">The expected structure is his: define the concept, state the theory’s main arguments, then analyse the specific question. It is not a memory test. If you understand the theory, the answer writes itself.</p>';
-    h += "</div></div>";
-
-    h += '<div class="section-head" style="margin-top:30px"><div><h2>The six questions he read out</h2><p>These are the best guide to the real paper. Each one opens the module that teaches it.</p></div></div>';
-    h += '<div class="qmap">';
-    h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Module 4", "institutional");
-    h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber and Simon · Module 3", "weber-simon");
-    h += qrow(3, "Why do specific and difficult goals improve performance?", "Easy · Goal setting · Module 11", "goals");
-    h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Module 6", "tce");
-    h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Modules 8, 9 and 10", "echelons");
-    h += qrow(6, "Apply a theory to your own research programme.", "Open · Any theory", "abv");
-    h += "</div>";
-
-    h += '<div class="section-head" style="margin-top:30px"><div><h2>Answer templates</h2><p>Use the same four moves every time. The organisation is yours.</p></div></div>';
-    h += '<div class="grid two">';
-    h += template("Definition question", "One sentence naming the theory, one sentence defining the concept, one sentence on its function, one example. Then stop.");
-    h += template("Mechanism question", "State the claim, list the mechanisms with one clause each, then one sentence tying mechanism to outcome. Goal setting: direction, effort, persistence, strategy.");
-    h += template("Attributes question", "Name the theory, list the attributes, say which is the pivot and why. TCE: uncertainty, frequency, specificity; specificity drives the fundamental transformation.");
-    h += template("Comparison question", "Four moves: the shared question, how A answers, how B answers, the difference that matters. Use the same dimensions for both.");
-    h += template("Critique question", "Identify one assumption, show a case where it fails, say what should replace or extend it. Do not list generic weaknesses.");
-    h += template("Application question", "Pick one theory, state its mechanism in one sentence, map three features of the case, state the prediction, name one limit.");
-    h += "</div>";
-
-    h += '<div class="hook" style="margin-top:26px"><div class="k">What the paper rewards</div><p>Understanding, not memory. Three answers can come straight from the slides. The comparison and the application are where you show that you can use a theory on a case you have not seen before.</p></div>';
-    h += '<div class="row" style="margin-top:22px"><button class="btn teal" data-action="exam-tab" data-tab="practice">Start practising</button></div>';
-    return h;
-  }
-
-  function row(k, v) { return "<tr><td>" + k + "</td><td>" + v + "</td></tr>"; }
-
-  function qrow(n, q, tag, id) {
-    return '<button class="qrow" data-nav="module" data-id="' + id + '" style="text-align:left;width:100%;cursor:pointer"><span class="n">' + n + '</span><span class="body"><span class="q">' + q + '</span><span class="tag">' + tag + "</span></span></button>";
-  }
-  function template(t, d) {
-    return '<div class="template"><h3>' + t + "</h3><p>" + d + "</p></div>";
+    return examPractice();
   }
 
   /* ---------------- cheat sheet ---------------- */
@@ -440,6 +373,47 @@
     return n;
   }
 
+  var THEORY_MODULES = {
+    "Bacharach": "theory",
+    "Weber": "weber-simon",
+    "Simon": "weber-simon",
+    "Weber versus Simon": "weber-simon",
+    "Institutional theory": "institutional",
+    "Resource dependence": "rdt",
+    "RDT versus RBV": "rdt",
+    "Transaction cost economics": "tce",
+    "TCE versus RDT versus institutional": "tce",
+    "Behavioral theory": "behavioral",
+    "Upper echelons": "echelons",
+    "Upper echelons 1984 versus 2007": "echelons-update",
+    "Attention-based view": "abv",
+    "ABV versus upper echelons": "abv",
+    "Upper echelons and ABV": "abv",
+    "Goal setting": "goals",
+    "Goal setting versus BTOF": "goals",
+    "Escalation of commitment": "escalation",
+    "Escalation versus BTOF": "escalation"
+  };
+
+  function practiceFeedback(q, rec) {
+    var ok = rec.ok && !rec.seen;
+    var cls = rec.seen ? "" : (ok ? "ok" : "bad");
+    var head;
+    if (rec.seen) head = "The correct answer is " + "ABCD".charAt(q.a) + ".";
+    else if (ok) head = "Correct.";
+    else head = "Not quite. The correct answer is " + "ABCD".charAt(q.a) + ".";
+    var m = THEORY_MODULES[q.tag] ? moduleById(THEORY_MODULES[q.tag]) : null;
+    var h = '<div class="why ' + cls + '">';
+    h += "<b>" + head + "</b>";
+    h += '<p class="p-why">' + q.why + "</p>";
+    h += '<div class="p-theory"><span class="pill">Theory</span><b>' + q.tag + "</b>";
+    if (m) h += '<button class="p-link" data-nav="module" data-id="' + m.id + '">Open ' + m.short + " →</button>";
+    h += "</div>";
+    if (m) h += '<p class="p-more"><b>The idea behind it.</b> ' + m.idea + "</p>";
+    h += "</div>";
+    return h;
+  }
+
   function examPractice() {
     ensurePractice();
     var total = practice.order.length;
@@ -451,19 +425,19 @@
     var types = ["All", "Definition", "Which theory", "Main argument", "Comparison", "Application"];
     var h = "";
 
-    h += '<div class="practice-head"><div><h2>Exam practice</h2><p class="note" style="margin:4px 0 0">Built from the questions he said he will ask. Choose an answer, then read why it is right or wrong.</p></div>';
-    h += '<div class="practice-score"><b>' + practiceScore() + "</b> correct</div></div>";
-
+    h += '<div class="practice-top">';
     h += '<div class="practice-filters">';
     types.forEach(function (t) {
       h += '<button class="pfilter' + (practice.filter === t ? " on" : "") + '" data-action="practice-filter" data-filter="' + t + '">' + t + "</button>";
     });
     h += "</div>";
+    h += '<div class="practice-score"><b>' + practiceScore() + "</b> correct</div>";
+    h += "</div>";
 
     h += '<div class="practice-bar"><i style="width:' + Math.round((practice.idx / total) * 100) + '%"></i></div>';
 
     h += '<div class="q-card practice-card">';
-    h += '<div class="q-num"><span class="pill">' + q.type + "</span><span>" + q.tag + '</span><span class="marks">' + (practice.idx + 1) + " / " + total + "</span></div>";
+    h += '<div class="q-num"><span class="pill">' + q.type + '</span><span class="marks">' + (practice.idx + 1) + " / " + total + "</span></div>";
     h += '<p class="q-text">' + esc(q.q) + "</p>";
     h += '<div class="opts">';
     q.opts.forEach(function (opt, oi) {
@@ -479,15 +453,9 @@
 
     if (!rec) {
       h += '<div class="practice-next"><button class="btn sm ghost" data-action="practice-show">Show the answer</button><span></span></div>';
-    } else if (rec.seen) {
-      h += '<div class="why"><b>The correct answer is ' + "ABCD".charAt(q.a) + ".</b> " + q.why + "</div>";
-      h += '<div class="practice-next"><span class="note">Not counted as correct.</span>' + nextBtn(total) + "</div>";
-    } else if (rec.ok) {
-      h += '<div class="why ok"><b>Correct.</b> ' + q.why + "</div>";
-      h += '<div class="practice-next"><span></span>' + nextBtn(total) + "</div>";
     } else {
-      h += '<div class="why bad"><b>Not quite. The correct answer is ' + "ABCD".charAt(q.a) + ".</b> " + q.why + "</div>";
-      h += '<div class="practice-next"><span></span>' + nextBtn(total) + "</div>";
+      h += practiceFeedback(q, rec);
+      h += '<div class="practice-next">' + (rec.seen ? '<span class="note">Not counted as correct.</span>' : "<span></span>") + nextBtn(total) + "</div>";
     }
     h += "</div>";
     return h;
@@ -507,7 +475,7 @@
     h += '<div class="k">Practice complete</div>';
     h += '<div class="big">' + score + " / " + total + "</div>";
     h += '<p class="lede" style="margin:8px auto 0">' + pct + " per cent. " + note + "</p>";
-    h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" data-action="practice-restart">Practise again</button><button class="btn ghost" data-action="exam-tab" data-tab="brief">Back to the exam guide</button></div>';
+    h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" data-action="practice-restart">Practise again</button><button class="btn ghost" data-nav="home">All modules</button></div>';
     h += "</div>";
     return h;
   }
@@ -518,7 +486,7 @@
     var nav = e.target.closest("[data-nav]");
     if (nav) {
       e.preventDefault();
-      navigate(nav.getAttribute("data-nav"), nav.getAttribute("data-id"), nav.getAttribute("data-sub"), nav.getAttribute("data-tab"));
+      navigate(nav.getAttribute("data-nav"), nav.getAttribute("data-id"), nav.getAttribute("data-sub"));
       return;
     }
     var el = e.target.closest("[data-action]");
@@ -534,14 +502,6 @@
       var isOpen = state.subOpen[sid] !== undefined ? state.subOpen[sid] : (state.view === "module" && state.moduleId === sid);
       state.subOpen[sid] = !isOpen;
       syncChrome();
-      return;
-    }
-
-    if (action === "exam-tab") {
-      state.examTab = el.getAttribute("data-tab");
-      if (state.examTab === "practice") ensurePractice();
-      render(false);
-      window.scrollTo(0, 0);
       return;
     }
 

@@ -127,6 +127,23 @@ window.PRACTICE = [
     why: "Legitimacy is broader than legality. It is what makes the organisation recognisable as a proper member of its category."
   },
 
+  {
+    type: "Definition",
+    tag: "Institutional theory",
+    q: "Normative isomorphism comes mainly from...",
+    opts: ["professional training and shared standards", "government regulation", "copying a successful peer under uncertainty", "asset specificity"],
+    a: 0,
+    why: "DiMaggio and Powell. Coercive comes from regulation, mimetic from uncertainty, normative from professionalisation."
+  },
+  {
+    type: "Definition",
+    tag: "Upper echelons",
+    q: "Which of these is a commonly used observable proxy in upper echelons research?",
+    opts: ["Age and functional background", "Tenure", "Education", "All of these"],
+    a: 3,
+    why: "Hambrick and Mason use age, functional track, career experience, education, socioeconomic roots and group heterogeneity. The proxies are observable but noisy."
+  },
+
   /* ---------- which theory ---------- */
   {
     type: "Which theory",
@@ -324,6 +341,47 @@ window.PRACTICE = [
     ],
     a: 1,
     why: "Falsifiability. A theory can be rejected, never confirmed."
+  },
+
+  {
+    type: "Main argument",
+    tag: "Weber",
+    q: "Which of these is NOT one of Weber's three grounds of legitimate authority?",
+    opts: ["Traditional authority", "Charismatic authority", "Rational-legal authority", "Market authority"],
+    a: 3,
+    why: "The three grounds are traditional, charismatic and rational-legal. Bureaucracy is rational-legal authority built into structure. Market authority is not a Weberian category."
+  },
+  {
+    type: "Main argument",
+    tag: "Transaction cost economics",
+    q: "Which of these is NOT one of the three attributes of a transaction in TCE?",
+    opts: ["Uncertainty", "Frequency", "Asset specificity", "Legitimacy"],
+    a: 3,
+    why: "The three attributes are uncertainty, frequency and asset specificity. Legitimacy belongs to institutional theory. Specificity is the pivot."
+  },
+  {
+    type: "Main argument",
+    tag: "Institutional theory",
+    q: "Why is decoupling a survival strategy rather than simple hypocrisy?",
+    opts: ["It hides illegal conduct", "It satisfies two conflicting demands, legitimacy and efficiency, by keeping them in separate compartments", "It reduces the cost of production", "It increases the discretion of top managers"],
+    a: 1,
+    why: "The organisation faces an institutional demand for a proper structure and a technical demand to run the work. Decoupling lets the certificate go to the auditor and the work go to the customer."
+  },
+  {
+    type: "Main argument",
+    tag: "Behavioral theory",
+    q: "Which of these is one of the three mechanisms of quasi-resolution of conflict?",
+    opts: ["Local rationality", "Acceptable-level decision rules", "Sequential attention to goals", "All three"],
+    a: 3,
+    why: "Cyert and March: local rationality, acceptable-level decision rules, and sequential attention. Conflict is contained, not resolved."
+  },
+  {
+    type: "Main argument",
+    tag: "Resource dependence",
+    q: "Which of these is NOT a response to resource dependence?",
+    opts: ["Buffering", "Bridging", "Political action", "Decoupling"],
+    a: 3,
+    why: "Decoupling is institutional theory. RDT responses include buffering, bridging, co-optation, integration and political action."
   },
 
   /* ---------- comparison ---------- */
