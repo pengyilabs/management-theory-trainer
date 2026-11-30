@@ -57,12 +57,6 @@
     return n;
   }
   function moduleComplete(m) { return moduleDoneCount(m) === m.steps.length; }
-  function totalSteps() {
-    return MODULES.reduce(function (n, m) { return n + m.steps.length; }, 0);
-  }
-  function totalDone() {
-    return MODULES.reduce(function (n, m) { return n + moduleDoneCount(m); }, 0);
-  }
   function nextModule(id) {
     for (var i = 0; i < MODULES.length; i++) {
       if (MODULES[i].id === id) return MODULES[i + 1] || null;
@@ -108,41 +102,18 @@
     var html = "";
     MODULES.forEach(function (m) {
       var isActive = state.view === "module" && state.moduleId === m.id;
-      var done = moduleDoneCount(m);
-      var complete = done === m.steps.length;
+      var complete = moduleDoneCount(m) === m.steps.length;
       var cls = "side-step";
       if (isActive) cls += " active";
       if (complete) cls += " done";
-      var open = isActive || (state.subOpen && state.subOpen[m.id]);
-      html += '<div class="side-group' + (open ? " open" : "") + '">';
-      html += '<div class="side-row">';
-      html += '<button class="' + cls + '" data-nav="module" data-id="' + m.id + '"><span class="n">' + m.num + '</span><span class="t">' + m.title + '</span><span class="dot">' + (complete ? "✓" : done + "/" + m.steps.length) + "</span></button>";
-      html += '<button class="side-caret" data-action="toggle-subs" data-id="' + m.id + '" aria-label="Show steps">▸</button>';
-      html += "</div>";
-      if (open) {
-        html += '<div class="side-subs">';
-        m.steps.forEach(function (s, j) {
-          var r = recOf(m.id, j);
-          var c = "side-sub";
-          var g = "";
-          if (isActive && state.step === j) c += " current";
-          if (r && r.r === "ok") { c += " ok"; g = "✓"; }
-          else if (r) { c += " seen"; g = "·"; }
-          html += '<button class="' + c + '" data-nav="module" data-id="' + m.id + '" data-sub="' + j + '"><span class="sg">' + g + '</span><span class="st">' + s.t + "</span></button>";
-        });
-        html += "</div>";
-      }
-      html += "</div>";
+      html += '<button class="' + cls + '" data-nav="module" data-id="' + m.id + '">';
+      html += '<span class="n">' + (m.num < 10 ? "0" : "") + m.num + "</span>";
+      html += '<span class="t">' + esc(m.short || m.title) + "</span>";
+      if (complete) html += '<span class="dot">✓</span>';
+      html += "</button>";
     });
     var box = $("#side-steps");
     if (box) box.innerHTML = html;
-
-    var doneAll = totalDone();
-    var all = totalSteps();
-    var pt = $("#side-progress-text");
-    if (pt) pt.textContent = doneAll + " / " + all + " steps";
-    var pb = $("#side-progress-bar");
-    if (pb) pb.style.width = (all ? Math.round((doneAll / all) * 100) : 0) + "%";
 
     var title = "Management Theory";
     if (state.view === "module") {
@@ -534,15 +505,6 @@
     if (action === "close-menu") { closeMenu(); return; }
     if (action === "open-slide") { openSlide(el.getAttribute("data-src"), el.getAttribute("data-label")); return; }
     if (action === "close-slide") { closeSlide(); return; }
-
-    if (action === "toggle-subs") {
-      var sid = el.getAttribute("data-id");
-      state.subOpen = state.subOpen || {};
-      var isOpen = state.subOpen[sid] !== undefined ? state.subOpen[sid] : (state.view === "module" && state.moduleId === sid);
-      state.subOpen[sid] = !isOpen;
-      syncChrome();
-      return;
-    }
 
     if (action === "answer") {
       var mid = el.getAttribute("data-id");
