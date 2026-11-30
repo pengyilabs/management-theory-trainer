@@ -34,6 +34,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "The black box is the orthodox economics view: inputs and outputs, with the interior assumed away. The course opens the box."
+        },
+        "slide": {
+          "src": "assets/slides/intro-blackbox.jpg",
+          "label": "Session 1 · slide 9"
         }
       },
       {
@@ -109,6 +113,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 2,
           "why": "The slide puts the contingency variable and the strategic variable together. The context sets the slope, and managers choose within it."
+        },
+        "slide": {
+          "src": "assets/slides/intro-contingency.jpg",
+          "label": "Session 1 · slide 14"
         }
       },
       {
@@ -215,7 +223,8 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "Support means the findings are consistent with the theory. It does not prove the theory. The theory can only be rejected."
-        }
+        },
+        "fig": "<svg viewBox='0 0 680 232' role='img' aria-label='Testing a theory: support makes it consistent, contradiction rejects it'><defs><marker id='falsify-arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8' fill='none' stroke='#33404f' stroke-width='1.4'/></marker></defs><rect x='12' y='30' width='142' height='58' rx='9' fill='#1b2430'/><text x='83' y='54' font-size='12' font-weight='700' fill='#f5f1e8' text-anchor='middle'>Theory</text><text x='83' y='72' font-size='9.5' fill='#c9d2db' text-anchor='middle'>a testable claim</text><path d='M154 59 L212 59' fill='none' stroke='#33404f' stroke-width='1.5' marker-end='url(#falsify-arrow)'/><rect x='212' y='30' width='168' height='58' rx='9' fill='#e2efec' stroke='#0e5a54'/><text x='296' y='54' font-size='11' font-weight='700' fill='#0b4540' text-anchor='middle'>The prediction</text><text x='296' y='71' font-size='9.5' fill='#33404f' text-anchor='middle'>if it were true, we would see...</text><path d='M380 59 L438 59' fill='none' stroke='#33404f' stroke-width='1.5' marker-end='url(#falsify-arrow)'/><rect x='438' y='30' width='148' height='58' rx='9' fill='#f7ebd3' stroke='#d9b26a'/><text x='512' y='54' font-size='11' font-weight='700' fill='#7a4d0b' text-anchor='middle'>The observation</text><text x='512' y='71' font-size='9.5' fill='#8a5a10' text-anchor='middle'>what we actually see</text><path d='M512 88 L512 104 L330 104 L330 136' fill='none' stroke='#0e5a54' stroke-width='1.5' marker-end='url(#falsify-arrow)'/><path d='M512 88 L512 104 L590 104 L590 136' fill='none' stroke='#b23b2e' stroke-width='1.5' marker-end='url(#falsify-arrow)'/><text x='420' y='99' font-size='9.5' fill='#0b4540' text-anchor='middle'>matches</text><text x='553' y='99' font-size='9.5' fill='#8f2f24' text-anchor='middle'>contradicts</text><rect x='190' y='136' width='280' height='58' rx='9' fill='#e2efec' stroke='#0e5a54'/><text x='330' y='160' font-size='11' font-weight='700' fill='#0b4540' text-anchor='middle'>Consistent, not confirmed</text><text x='330' y='177' font-size='9.5' fill='#33404f' text-anchor='middle'>the theory survives, for now</text><rect x='496' y='136' width='172' height='58' rx='9' fill='#fbe3df' stroke='#b23b2e'/><text x='582' y='160' font-size='11' font-weight='700' fill='#8f2f24' text-anchor='middle'>Rejected</text><text x='582' y='177' font-size='9.5' fill='#6b241d' text-anchor='middle'>one contradiction is enough</text><text x='340' y='216' font-size='9.5' fill='#5b6672' text-anchor='middle'>Support never proves the theory. Only a contradiction counts against it.</text></svg>"
       },
       {
         "t": "Constructs, variables, propositions, hypotheses",
@@ -710,6 +719,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "The structure is a signal to external audiences. It earns legitimacy even when it is not the structure that produces the work."
+        },
+        "slide": {
+          "src": "assets/slides/institutional-types.jpg",
+          "label": "Session 3 · slide 11"
         }
       },
       {
@@ -761,6 +774,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "The certificate and the work are allowed to live apart. The organisation adopts a legitimate structure while daily work continues unchanged."
+        },
+        "slide": {
+          "src": "assets/slides/institutional-decoupling.jpg",
+          "label": "Session 3 · slide 5"
         }
       },
       {
@@ -883,6 +900,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "Both directions are measured. Power is the gap between them, which is why a star player and a league can both depend heavily yet neither dominate."
+        },
+        "slide": {
+          "src": "assets/slides/rdt-power.jpg",
+          "label": "Session 4 · slide 8"
         }
       },
       {
@@ -908,6 +929,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "What matters is whether you can switch. Ten interchangeable suppliers give little dependence; two with the only qualified capacity give a lot."
+        },
+        "slide": {
+          "src": "assets/slides/rdt-dependence.jpg",
+          "label": "Session 4 · slide 4"
         }
       },
       {
@@ -1081,6 +1106,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 2,
           "why": "Specificity moves the model. Uncertainty and frequency shift the curves, but specificity drives the fundamental transformation."
+        },
+        "slide": {
+          "src": "assets/slides/tce-attributes.jpg",
+          "label": "Session 5 · slide 3"
         }
       },
       {
@@ -1134,6 +1163,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "Integrate when ΔC plus ΔG is below zero. The market keeps a production advantage, so integration must win on governance."
+        },
+        "slide": {
+          "src": "assets/slides/tce-curves.jpg",
+          "label": "Session 5 · slide 5"
         }
       },
       {

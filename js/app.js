@@ -167,6 +167,24 @@
     if (o) o.classList.toggle("show", open);
   }
 
+  function openSlide(src, label) {
+    var lb = $("#lightbox");
+    if (!lb) return;
+    $("#lb-img").src = src;
+    $("#lb-img").alt = label || "Slide";
+    $("#lb-cap").textContent = label || "";
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+  }
+
+  function closeSlide() {
+    var lb = $("#lightbox");
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    $("#lb-img").src = "";
+    document.body.classList.remove("lb-open");
+  }
+
   /* ---------------- render ---------------- */
 
   function render(preserve) {
@@ -244,6 +262,13 @@
         h += "</ul></div>";
       }
       if (st.fig) h += '<div class="fig">' + st.fig + "</div>";
+      if (st.slide) {
+        h += '<div class="slide-ref"><button class="slide-open" data-action="open-slide" data-src="' + st.slide.src + '" data-label="' + esc(st.slide.label) + '">';
+        h += '<span class="slide-thumb"><img src="' + st.slide.src + '" alt="" loading="lazy"></span>';
+        h += '<span class="slide-meta"><b>On his slide</b><span>' + esc(st.slide.label) + "</span></span>";
+        h += '<span class="slide-arrow">↗</span>';
+        h += "</button></div>";
+      }
       h += questionBlock(m, i, st.q, rec);
       if (i < m.steps.length - 1) {
         h += '<a class="step-jump" href="#sec-' + m.id + "-" + (i + 1) + '">Next step ↓</a>';
@@ -481,6 +506,7 @@
   /* ---------------- events ---------------- */
 
   document.addEventListener("click", function (e) {
+    if (e.target.id === "lightbox") { closeSlide(); return; }
     var nav = e.target.closest("[data-nav]");
     if (nav) {
       e.preventDefault();
@@ -493,6 +519,8 @@
 
     if (action === "toggle-menu") { toggleMenu(); return; }
     if (action === "close-menu") { closeMenu(); return; }
+    if (action === "open-slide") { openSlide(el.getAttribute("data-src"), el.getAttribute("data-label")); return; }
+    if (action === "close-slide") { closeSlide(); return; }
 
     if (action === "toggle-subs") {
       var sid = el.getAttribute("data-id");
@@ -581,7 +609,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeMenu();
+    if (e.key === "Escape") { closeMenu(); closeSlide(); }
   });
 
   render(false);

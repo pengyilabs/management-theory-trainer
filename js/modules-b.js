@@ -60,6 +60,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "The three are local rationality, acceptable-level rules and sequential attention. The others belong to TCE and institutional theory."
+        },
+        "slide": {
+          "src": "assets/slides/btof-quasi.jpg",
+          "label": "Session 6 · slide 17"
         }
       },
       {
@@ -111,6 +115,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "It is triggered by underperformance, starts near the current solution and is shaped by the searcher's experience. That is why firms stay in a failing neighbourhood too long."
+        },
+        "slide": {
+          "src": "assets/slides/btof-search.jpg",
+          "label": "Session 6 · slide 20"
         }
       }
     ],
@@ -175,6 +183,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "Outcomes are partially predicted by top managers. The theory does not claim leaders alone determine outcomes."
+        },
+        "slide": {
+          "src": "assets/slides/echelons-framework.jpg",
+          "label": "Session 7 · slide 5"
         }
       },
       {
@@ -201,6 +213,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "Backgrounds proxy for cognitive base and values, which filter what executives see, how they interpret it, and what they choose."
+        },
+        "slide": {
+          "src": "assets/slides/echelons-filter.jpg",
+          "label": "Session 7 · slide 6"
         }
       },
       {
@@ -478,6 +494,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "The setting supplies the issues. The same executive notices numbers in a budget meeting and people on a plant tour."
+        },
+        "slide": {
+          "src": "assets/slides/abv-model.jpg",
+          "label": "Session 8 · slide 4"
         }
       },
       {
@@ -652,6 +672,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 3,
           "why": "The four mechanisms are direction, effort, persistence and strategy. Legitimacy belongs to institutional theory."
+        },
+        "slide": {
+          "src": "assets/slides/goals-model.jpg",
+          "label": "Session 9 · slide 3"
         }
       },
       {
@@ -798,6 +822,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 0,
           "why": "Admitting failure threatens competence and self-image, so the decision-maker justifies the earlier decision by investing more."
+        },
+        "slide": {
+          "src": "assets/slides/escalation-model.jpg",
+          "label": "Session 10 · slide 4"
         }
       },
       {
@@ -824,6 +852,10 @@ window.MODULES = (window.MODULES || []).concat(
           ],
           "a": 1,
           "why": "Phase one is project economics, phase two adds psychological and social forces, and phase three adds organisational and political entrenchment."
+        },
+        "slide": {
+          "src": "assets/slides/escalation-temporal.jpg",
+          "label": "Session 10 · slide 9"
         }
       },
       {
