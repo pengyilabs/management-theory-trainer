@@ -217,7 +217,7 @@
       var note = complete ? "Complete" : (done ? done + " of " + m.steps.length + " steps" : m.steps.length + " steps");
       h += '<button class="choose-card' + (complete ? " done" : "") + '" data-nav="module" data-id="' + m.id + '">';
       h += '<span class="num">' + m.num + "</span>";
-      h += '<span class="ct"><b>' + m.title + "</b><span>" + note + "</span></span>";
+      h += '<span class="ct"><b>' + m.title + '</b><span><span class="pp">' + m.paper + "</span> · " + note + "</span></span>";
       h += '<span class="cp">' + (complete ? "✓" : "→") + "</span>";
       h += "</button>";
     });

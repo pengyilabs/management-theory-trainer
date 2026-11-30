@@ -4,6 +4,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "theory",
     "num": 1,
+    "paper": "S11 · Bacharach (1989)",
     "title": "What is a theory",
     "subtitle": "Bacharach's test, and how the course is organised",
     "short": "What is a theory",
@@ -257,6 +258,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "weber-simon",
     "num": 2,
+    "paper": "S2 · Weber and Simon",
     "title": "Weber and Simon: two ways of being rational",
     "subtitle": "Authority, bureaucracy, bounded rationality, and satisficing",
     "short": "Weber and Simon",
@@ -584,6 +586,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "institutional",
     "num": 3,
+    "paper": "S3 · Meyer and Rowan (1977)",
     "title": "Institutional theory",
     "subtitle": "Legitimacy, isomorphism, decoupling, and optimal distinctiveness",
     "short": "Institutional theory",
@@ -755,6 +758,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "rdt",
     "num": 4,
+    "paper": "S4 · Pfeffer and Salancik",
     "title": "Resource dependence theory",
     "subtitle": "Power is the mirror image of dependence, and RBV is the inside-out contrast",
     "short": "Resource dependence",
@@ -927,6 +931,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "tce",
     "num": 5,
+    "paper": "S5 · Williamson (1981)",
     "title": "Transaction cost economics",
     "subtitle": "Asset specificity, the fundamental transformation, and where the firm's boundary falls",
     "short": "Transaction costs",

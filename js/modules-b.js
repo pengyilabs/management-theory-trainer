@@ -4,6 +4,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "behavioral",
     "num": 6,
+    "paper": "S6 · Cyert and March",
     "title": "Behavioral theory of the firm",
     "subtitle": "Coalitions, quasi-resolution, uncertainty, and problemistic search",
     "short": "Behavioral theory",
@@ -144,6 +145,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "echelons",
     "num": 7,
+    "paper": "S7.1 · Hambrick (1984)",
     "title": "Upper echelons: the 1984 paper",
     "subtitle": "The top team's backgrounds as a filter on what the firm notices",
     "short": "Upper echelons 1984",
@@ -290,6 +292,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "echelons-update",
     "num": 8,
+    "paper": "S7.2 · Hambrick (2007)",
     "title": "Upper echelons: the 2007 update",
     "subtitle": "Moderators, and the question of whether it is a theory",
     "short": "Upper echelons 2007",
@@ -394,6 +397,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "abv",
     "num": 9,
+    "paper": "S8 · Ocasio (1997)",
     "title": "Attention-based view",
     "subtitle": "What a firm notices decides what it does",
     "short": "Attention-based view",
@@ -567,6 +571,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "goals",
     "num": 10,
+    "paper": "S9 · Locke and Latham (2002)",
     "title": "Goal setting theory",
     "subtitle": "Four mechanisms, three moderators, and the dark side",
     "short": "Goal setting",
@@ -739,6 +744,7 @@ window.MODULES = (window.MODULES || []).concat(
   {
     "id": "escalation",
     "num": 11,
+    "paper": "S10 · Staw (1981)",
     "title": "Escalation of commitment",
     "subtitle": "Why firms persist with failure, and how to tell it apart from search",
     "short": "Escalation",
