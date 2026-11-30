@@ -1,124 +1,521 @@
-/* Mock exam question pools. */
-window.EXAM = {
-  easy: [
-    {
-      tag: "Institutional theory",
-      q: "In which theory do we talk about coupling? Define decoupling.",
-      model: "Institutional theory, from Meyer and Rowan (1977). Decoupling is the separation of formal structure from actual practice: the organisation adopts a legitimate policy or certificate while the daily work continues unchanged. It happens because legitimacy is earned by the structure while efficiency is earned by the work, and the two audiences are different. The certificate goes to the auditor, the work goes to the customer. Example: a factory installs a quality-management system, passes the audit, and runs production the way it always did."
-    },
-    {
-      tag: "Weber",
-      q: "What are the sources of authority according to Weber?",
-      model: "Traditional, based on custom and inheritance. Charismatic, based on the exceptional person; it is unstable and useful in crises. Rational-legal, based on rules and offices. Bureaucracy is the organisational form of rational-legal authority. Its advantage is predictability and accountability, not efficiency."
-    },
-    {
-      tag: "Goal setting",
-      q: "Why do specific and difficult goals improve performance?",
-      model: "Four mechanisms: they direct choice and attention; they raise effort; they increase persistence; and they encourage strategy development. Three moderators decide whether the effect appears: commitment, which depends on importance and self-efficacy; feedback; and task complexity. On complex tasks the gain comes mainly from strategy and is smaller. The dark side is that narrow or excessive goals can produce risk taking and unethical behaviour."
-    },
-    {
-      tag: "Transaction cost economics",
-      q: "What are the important attributes of a transaction?",
-      model: "Uncertainty, frequency and asset specificity, from transaction cost economics. Specificity is the pivot: as it rises, the market's governance cost rises and integration becomes more attractive. Once a specific investment is sunk, many buyers become one, switching costs rise, and a competitive transaction becomes bilateral. That is the fundamental transformation."
-    },
-    {
-      tag: "Theory",
-      q: "What is a theory, in Bacharach's sense?",
-      model: "A statement of relations among constructs, with assumptions and boundary conditions that make it testable (Bacharach 1989). The four elements are constructs, relations and mechanisms, assumptions, and boundary conditions. If you cannot say when it would be false, you have a vocabulary rather than a theory."
-    },
-    {
-      tag: "Institutional theory",
-      q: "Define isomorphism and its three mechanisms.",
-      model: "The process by which organisations in a field become alike. Coercive, from regulation or dependence on a powerful actor. Mimetic, from uncertainty, when firms copy prestigious peers. Normative, from professionalisation, shared training and associations. DiMaggio and Powell (1983)."
-    },
-    {
-      tag: "Simon",
-      q: "Define bounded rationality and satisficing.",
-      model: "Bounded rationality: limits on information, cognition and time that make full optimisation impossible, so the decision-maker is intendedly rational but cannot be fully rational. Satisficing: choosing the first option that clears the aspiration level, the threshold that defines good enough. The aspiration level moves with experience, peers and past performance. Organisations exist partly to simplify decisions through procedures and decision premises."
-    },
-    {
-      tag: "Resource dependence",
-      q: "What creates dependence on a resource provider?",
-      model: "Three determinants. Resource importance, which combines magnitude, the share of inputs or outputs, and criticality, whether you can function without it. Discretion over allocation and use, which can exist without ownership. Concentration of control, where substitutability matters more than the number of suppliers. Power is the asymmetric difference between A's dependence on B and B's dependence on A."
-    },
-    {
-      tag: "Attention-based view",
-      q: "What does Ocasio mean by attention?",
-      model: "The noticing, encoding, interpreting, and focusing of time and effort by organisational decision-makers on issues and answers. Noticing is whether an issue enters the perceptual field, encoding is categorising it, interpreting is giving it meaning, and focusing time and effort is resourcing it. Attention is structurally distributed, so two firms in the same environment can see different things."
-    },
-    {
-      tag: "Escalation of commitment",
-      q: "Define escalation of commitment and name its psychological drivers.",
-      model: "Persisting in, or increasing commitment to, a failing course of action after negative feedback. The three psychological drivers are self-justification, because admitting failure threatens competence and self-image; biased information processing, where negative feedback is discounted or reinterpreted; and the pressure for consistency, from personal, social and organisational norms. Staw's model adds prospective rationality and social mechanisms, and the temporal model shows determinants shifting from economics to politics over time."
-    },
-    {
-      tag: "Upper echelons",
-      q: "State the claim of upper echelons theory.",
-      model: "Organisational outcomes are partially predicted by the background characteristics of top managers, because those characteristics proxy for cognitive base and values, which filter what executives notice, how they interpret it, and what they choose. The mechanism is bounded rationality and information filtering, and the effect is stronger under high managerial discretion and ambiguous environments."
-    },
-    {
-      tag: "Institutional theory",
-      q: "Why do organisations adopt structures that do not improve efficiency?",
-      model: "Because legitimacy is a survival condition. The institutional environment treats certain structures as proper, and propriety buys recognition from regulators, accreditors, donors and customers. Meyer and Rowan (1977) call formal structure myth and ceremony. Organisations may decouple the legitimate structure from the technical core, so the certificate goes to the auditor and the work goes to the customer."
-    }
-  ],
-  compare: [
-    {
-      tag: "ABV versus upper echelons",
-      q: "Compare the attention-based view and upper echelons theory on how top managers cope with limited information-processing capacity, and on what each assumes about rationality.",
-      model: "Both begin from limited information-processing capacity and both explain why firms in the same market differ. Upper echelons puts the filter in the top team's backgrounds: age, tenure, functional track and education proxy for cognitive base and values, so who executives are shapes what they see and choose, and the effect is partial. The attention-based view puts the filter in structure: attention is noticing, encoding, interpreting and focusing, and attention structures distribute issues across positions, so what reaches the top is an organisational product. On rationality, upper echelons assumes bounded rationality and uses demographics as a proxy. The attention-based view assumes situated attention, where rationality is local to the issues being attended to. The difference that matters: upper echelons is a theory of executive characteristics, the attention-based view is a theory of organisational attention."
-    },
-    {
-      tag: "TCE versus RDT versus institutional",
-      q: "Compare transaction cost economics, resource dependence theory and institutional theory as theories of the organisation-environment relationship.",
-      model: "All three explain the organisation-environment relation from different angles. TCE asks where the boundary of the firm falls and answers with efficiency: asset specificity, uncertainty and frequency, and the two cost gaps ΔC and ΔG. It is economics-based, micro-level, and uses the transaction as its unit. RDT asks who controls what the firm needs and answers with power: importance, discretion and concentration, with the dyad as its unit. Institutional theory asks what is legitimate in the field and answers with isomorphism and decoupling, at the macro level. One sentence: TCE is about the cost of governing a transaction, RDT about dependence on resource holders, institutional theory about conformity to legitimate models. Each lens has a blind spot: the institutional lens is blind to power, the RDT lens is blind to legitimacy, and the TCE lens is blind to both."
-    },
-    {
-      tag: "RDT versus RBV",
-      q: "What is the main difference between resource dependence theory and the resource-based view?",
-      model: "RDT is outside-in: the environment constrains through resource control, and power is the mirror image of dependence. RBV is inside-out: heterogeneous resources explain performance, judged by VRIO, valuable, rare, inimitable and organised. RDT predicts alliance, co-optation and buffering to reduce dependence. RBV predicts sustained advantage from inimitability. They are complementary but answer different questions: RBV asks why some firms outperform others from the inside; RDT asks why some firms are constrained by others from the outside. A firm can be strong and exposed at the same time."
-    },
-    {
-      tag: "Goal setting versus BTOF",
-      q: "Compare goal setting theory and the behavioral theory of the firm on the role of goals.",
-      model: "Both put goals at the centre, but they disagree on what a goal does. Goal setting treats a specific, difficult goal as a performance lever, with four mechanisms and three moderators. The behavioral theory treats goals as an outcome of a coalition: aspiration levels are set by past performance, peer performance and politics, attention is sequential, and search is problemistic. Goal setting asks how to motivate. The behavioral theory asks how goals are formed and why firms satisfice. A good answer names the shared vocabulary, goals, feedback and aspiration, and then shows the different mechanism."
-    },
-    {
-      tag: "Escalation versus BTOF",
-      q: "When performance falls short, escalation of commitment and the behavioral theory of the firm make contrasting predictions. Reconcile them.",
-      model: "BTOF predicts problemistic search: performance below the aspiration level triggers a search for alternatives, starting near the current solution and biased by experience. Escalation theory predicts more commitment to the existing course, driven by self-justification, biased information processing and consistency norms. Reconcile by conditions. Escalation is more likely when the decision-maker is personally responsible for the failure, when the decision is hard to reverse, and when the shortfall is severe. Problemistic search is more likely when responsibility is diffuse, the decision is reversible, and the shortfall is near the aspiration level. The temporal model adds that determinants shift over time, from project economics to psychological and social forces, then to organisational and political entrenchment."
-    },
-    {
-      tag: "Weber versus Simon",
-      q: "Compare Weber's and Simon's concepts of rationality.",
-      model: "Weber's formal rationality is a property of the social order: action follows rules and procedures, and the outcome is predictable and accountable. It means following the rule even when it is inefficient, as in holding a three-hour class on a Tuesday evening. Simon's bounded rationality is a property of the individual: the person intends to be rational but is limited by information, capacity and time, so they satisfice. Weber is a sociologist describing the social system; Simon is an economist and political scientist describing the decision inside the firm. They are not rivals. A bureaucratic organisation is full of boundedly rational people following formal rules, and the rules are what allow them to decide without analysing everything."
-    }
-  ],
-  apply: [
-    {
-      tag: "Open application",
-      q: "Choose one theory from the course and apply it to your own research programme. Explain the mechanism, map the case onto it, state the prediction, and name one limit.",
-      model: "Model skeleton using the attention-based view. Mechanism: attention is a scarce weighting budget, and attention structures decide which issues reach decision-makers. Map three features: the routines that scan for new technology, the founder's or team's bandwidth, and the signals from investors and regulators. Prediction: firms whose attention structures routinely scan a new technology will adopt earlier, independent of resource slack. Limit: the theory says what is noticed, not whether adoption pays off. Legitimacy and financing belong to institutional theory and RDT. Close with what the application buys: a mechanism for adoption timing that resource-based accounts miss. Any theory can be substituted if you keep the same four moves: mechanism, three mapped features, prediction, limit."
-    },
-    {
-      tag: "Attention-based view and AI",
-      q: "Information is now abundant. Apply the attention-based view to how a firm should respond to AI.",
-      model: "Mechanism: when information is abundant, attention is the binding constraint. Attention structures, the rules, players, positions and resources, decide which issues and answers reach decision-makers. Map three features: the reports and meetings that carry AI-related issues, who owns the AI agenda, and how much time and budget the relevant position controls. Prediction: a firm that gives AI an explicit template, a standing committee and a budget will notice and act earlier than a firm where AI is discussed only informally, even with the same data and tools. Limit: attention explains selection, not whether the investment pays off. Capability and competitive advantage belong to RBV. Also, changing the channel changes attention more reliably than exhorting managers to pay attention."
-    },
-    {
-      tag: "Resource dependence and platforms",
-      q: "Apply resource dependence theory to a restaurant that depends on delivery platforms.",
-      model: "Mechanism: dependence is the flip side of power, and power is the asymmetry between the two directions. The platform is important, because for a delivery-only kitchen it is nearly all orders; it has discretion, because it sets commissions, ranking and terms; and it is concentrated, because three platforms cover the market and customers use the app, not the restaurant. Prediction: the restaurant accepts terms it could not set, and its strategy aims at the difference, not at efficiency. Responses: multi-home to reduce concentration, build a direct channel to reduce criticality, differentiate so the platform needs the restaurant, or coordinate with other restaurants as countervailing power. Limit: RDT explains the incentive to reduce dependence, not which response the restaurant will choose. The economics of each response belongs to TCE."
-    },
-    {
-      tag: "Institutional theory and CSR",
-      q: "Apply institutional theory to corporate social responsibility and sustainability reporting.",
-      model: "Mechanism: legitimacy is a survival condition, and organisations adopt structures that are legitimate in their field even when the structures do not improve efficiency. Map three features: the reporting template that regulators and investors expect, the peers that firms copy under uncertainty, and the professional norms carried by sustainability officers and auditors. Prediction: firms adopt a similar CSR report, and decoupling is likely when the certificate is audited but the technical core is not. Optimal distinctiveness predicts that the reports will be recognisable but differentiated on one dimension. Limit: the theory is weaker on who defines legitimacy and on material interests, and decoupling is unstable when audiences audit the gap."
-    },
-    {
-      tag: "Goal setting and research",
-      q: "Apply goal setting theory to your own research or work process.",
-      model: "Mechanism: specific and difficult goals raise performance through direction, effort, persistence and strategy, conditional on commitment, feedback and task complexity. Map three features: a weekly word target with a clear deadline, a public commitment to a supervisor, and a progress log that supplies feedback. Prediction: output rises relative to a do-your-best instruction, but on a complex task the gain depends on developing a strategy, so a learning goal such as testing three identification approaches may work better than a raw word count. Limit: the dark side. A narrow target can reward quantity over quality, encourage risk taking, and crowd out intrinsic motivation. Pair the goal with a quality check and a learning goal."
-    }
-  ]
-};
+/* Exam practice bank: multiple choice, aligned with the professor's sample questions. */
+window.PRACTICE = [
+  /* ---------- definition ---------- */
+  {
+    type: "Definition",
+    tag: "Bacharach",
+    q: "In Bacharach's sense, a theory is...",
+    opts: [
+      "a verified description of a single case",
+      "a statement of relations among constructs, with assumptions and boundary conditions that make it testable",
+      "a typology that classifies organisations",
+      "a prediction that has survived repeated testing"
+    ],
+    a: 1,
+    why: "Bacharach (1989, p. 496). The four elements are constructs, relations and mechanism, assumptions, and boundary conditions. A typology or a single case is not enough."
+  },
+  {
+    type: "Definition",
+    tag: "Bacharach",
+    q: "Which of these is NOT one of Bacharach's four elements of a theory?",
+    opts: ["Constructs", "Mechanisms", "Sample size", "Boundary conditions"],
+    a: 2,
+    why: "Sample size is an empirical design choice. The four elements are constructs, relations and mechanisms, assumptions, and boundary conditions."
+  },
+  {
+    type: "Definition",
+    tag: "Institutional theory",
+    q: "Decoupling is...",
+    opts: [
+      "separating formal structure from actual practice",
+      "breaking a firm into autonomous divisions",
+      "reducing dependence on a single supplier",
+      "choosing a niche that differs from peers"
+    ],
+    a: 0,
+    why: "Meyer and Rowan (1977). The legitimate structure and the technical core run separately: the certificate goes to the auditor, the work goes to the customer."
+  },
+  {
+    type: "Definition",
+    tag: "Simon",
+    q: "Satisficing is...",
+    opts: [
+      "choosing the option with the highest expected value",
+      "stopping at the first option that clears the aspiration level",
+      "always choosing the cheapest option",
+      "avoiding choice under uncertainty"
+    ],
+    a: 1,
+    why: "Simon. The aspiration level is the threshold of good enough, and it moves with experience, peers and past performance."
+  },
+  {
+    type: "Definition",
+    tag: "Transaction cost economics",
+    q: "Asset specificity is...",
+    opts: [
+      "the share of a firm's assets that are tangible",
+      "the value of an investment that is lost outside a particular relationship",
+      "the number of suppliers for a component",
+      "the frequency with which a transaction recurs"
+    ],
+    a: 1,
+    why: "TCE. Specificity is the pivot because it drives the fundamental transformation and the governance-cost curve."
+  },
+  {
+    type: "Definition",
+    tag: "Simon",
+    q: "Bounded rationality means...",
+    opts: [
+      "decision-makers are irrational",
+      "decision-makers intend to be rational but are limited by information, cognition and time",
+      "decision-makers maximise utility with full information",
+      "decision-makers rely on emotion rather than calculation"
+    ],
+    a: 1,
+    why: "Simon's phrase is intendedly rational. The limits produce satisficing rather than optimisation."
+  },
+  {
+    type: "Definition",
+    tag: "Escalation of commitment",
+    q: "Escalation of commitment is...",
+    opts: [
+      "abandoning a failing project after negative feedback",
+      "persisting in or increasing commitment to a failing course after negative feedback",
+      "searching for alternatives when performance falls short",
+      "avoiding uncertainty by setting a low aspiration level"
+    ],
+    a: 1,
+    why: "Staw. It is the contrast with problemistic search in BTOF, which predicts a search for alternatives."
+  },
+  {
+    type: "Definition",
+    tag: "Attention-based view",
+    q: "Ocasio defines attention as...",
+    opts: [
+      "the amount of information a manager can store",
+      "noticing, encoding, interpreting, and focusing time and effort on issues and answers",
+      "the allocation of formal authority in a hierarchy",
+      "the cognitive ability measured by education"
+    ],
+    a: 1,
+    why: "Four verbs. Attention is structurally distributed, which is why two firms in the same environment can see different things."
+  },
+  {
+    type: "Definition",
+    tag: "Transaction cost economics",
+    q: "The fundamental transformation is...",
+    opts: [
+      "a competitive relationship becoming bilateral after a specific investment is sunk",
+      "a firm changing its industry",
+      "a market becoming more competitive over time",
+      "a merger between two suppliers"
+    ],
+    a: 0,
+    why: "Williamson. Alternatives fall, switching costs rise, and the same two parties face each other without substitutes."
+  },
+  {
+    type: "Definition",
+    tag: "Institutional theory",
+    q: "Legitimacy, in institutional theory, is...",
+    opts: [
+      "legal compliance with government rules",
+      "the assumption that the organisation's actions are desirable and appropriate within its field",
+      "the profitability of the organisation",
+      "the power to control critical resources"
+    ],
+    a: 1,
+    why: "Legitimacy is broader than legality. It is what makes the organisation recognisable as a proper member of its category."
+  },
+
+  /* ---------- which theory ---------- */
+  {
+    type: "Which theory",
+    tag: "Institutional theory",
+    q: "Decoupling belongs to which theory?",
+    opts: ["Transaction cost economics", "Institutional theory", "Resource dependence theory", "Upper echelons"],
+    a: 1,
+    why: "Meyer and Rowan (1977). Formal structure as myth and ceremony, separated from the technical core."
+  },
+  {
+    type: "Which theory",
+    tag: "Simon",
+    q: "Satisficing and the aspiration level belong to which theory?",
+    opts: ["Weber's theory of authority", "Simon's bounded rationality", "Institutional theory", "Goal setting"],
+    a: 1,
+    why: "Simon. Satisficing is the behavioural alternative to optimising."
+  },
+  {
+    type: "Which theory",
+    tag: "Transaction cost economics",
+    q: "Asset specificity is the pivot of which theory?",
+    opts: ["Resource dependence", "Transaction cost economics", "The attention-based view", "Escalation of commitment"],
+    a: 1,
+    why: "Williamson. Specificity drives the fundamental transformation and the governance-cost curve."
+  },
+  {
+    type: "Which theory",
+    tag: "Behavioral theory",
+    q: "Quasi-resolution of conflict and problemistic search belong to which theory?",
+    opts: ["The behavioral theory of the firm", "Goal setting", "Upper echelons", "Institutional theory"],
+    a: 0,
+    why: "Cyert and March. The firm is a coalition, so conflict is contained rather than resolved."
+  },
+  {
+    type: "Which theory",
+    tag: "Upper echelons",
+    q: "The idea that the top team's backgrounds act as a filter belongs to which theory?",
+    opts: ["Upper echelons", "Resource dependence", "Transaction cost economics", "Weber"],
+    a: 0,
+    why: "Hambrick and Mason (1984). Backgrounds proxy for cognitive base and values."
+  },
+  {
+    type: "Which theory",
+    tag: "Attention-based view",
+    q: "Attention structures, the rules, players, positions and resources, belong to which theory?",
+    opts: ["The attention-based view", "Institutional theory", "The behavioral theory of the firm", "Bacharach"],
+    a: 0,
+    why: "Ocasio (1997). Attention structures distribute issues and answers across the organisation."
+  },
+  {
+    type: "Which theory",
+    tag: "Resource dependence",
+    q: "Power as the asymmetry between two dependencies belongs to which theory?",
+    opts: ["Resource dependence theory", "Transaction cost economics", "Institutional theory", "Goal setting"],
+    a: 0,
+    why: "Pfeffer and Salancik. Power is A's dependence on B minus B's dependence on A."
+  },
+  {
+    type: "Which theory",
+    tag: "Escalation of commitment",
+    q: "Self-justification and biased information processing are drivers in which theory?",
+    opts: ["Escalation of commitment", "Goal setting", "Upper echelons", "Simon's bounded rationality"],
+    a: 0,
+    why: "Staw. Self-justification, biased information processing and consistency norms."
+  },
+  {
+    type: "Which theory",
+    tag: "Institutional theory",
+    q: "Coercive, mimetic and normative are the three forms of...",
+    opts: ["isomorphism", "dependence", "governance", "authority"],
+    a: 0,
+    why: "DiMaggio and Powell (1983). Coercive from regulation, mimetic from uncertainty, normative from professionalisation."
+  },
+
+  /* ---------- main arguments ---------- */
+  {
+    type: "Main argument",
+    tag: "Weber",
+    q: "Why does Weber say bureaucracy survives even when it is inefficient?",
+    opts: [
+      "It produces the cheapest output",
+      "It makes action predictable and accountable",
+      "It rewards the most capable people",
+      "It gives managers more discretion"
+    ],
+    a: 1,
+    why: "Predictability and accountability are the advantage. Efficiency is not the claim."
+  },
+  {
+    type: "Main argument",
+    tag: "Simon",
+    q: "How does Simon say the organisation reduces the decision load on its members?",
+    opts: [
+      "By centralising all decisions at the top",
+      "Through procedures, training, decision premises and the means-ends chain",
+      "By hiring only fully rational managers",
+      "By removing goals from lower levels"
+    ],
+    a: 1,
+    why: "The organisation shapes what a person considers, not just what they do."
+  },
+  {
+    type: "Main argument",
+    tag: "Institutional theory",
+    q: "Why do organisations adopt structures that do not improve efficiency?",
+    opts: [
+      "Because managers copy the wrong benchmarks",
+      "Because legitimacy is a survival condition",
+      "Because efficiency cannot be measured",
+      "Because shareholders demand it"
+    ],
+    a: 1,
+    why: "The institutional environment treats certain structures as proper, and propriety buys recognition and survival."
+  },
+  {
+    type: "Main argument",
+    tag: "Resource dependence",
+    q: "Which of these is NOT a determinant of resource dependence?",
+    opts: ["Resource importance", "Discretion over allocation and use", "Concentration of resource control", "The firm's production cost"],
+    a: 3,
+    why: "The three determinants are importance, discretion and concentration. Production cost belongs to TCE."
+  },
+  {
+    type: "Main argument",
+    tag: "Transaction cost economics",
+    q: "In TCE, integration is justified when...",
+    opts: [
+      "internal production is cheaper than the market price",
+      "the governance saving exceeds the production premium",
+      "uncertainty is low and frequency is low",
+      "the firm has slack resources"
+    ],
+    a: 1,
+    why: "Integrate when ΔC + ΔG is below zero. The market keeps a production advantage, so integration must win on governance."
+  },
+  {
+    type: "Main argument",
+    tag: "Goal setting",
+    q: "Which of these is a mechanism of goal setting?",
+    opts: ["Direction of attention", "Asset specificity", "Mimetic isomorphism", "Sequential attention"],
+    a: 0,
+    why: "The four mechanisms are direction, effort, persistence and strategy. Sequential attention belongs to BTOF."
+  },
+  {
+    type: "Main argument",
+    tag: "Goal setting",
+    q: "Which of these is a moderator, not a mechanism, in goal setting?",
+    opts: ["Effort", "Persistence", "Feedback", "Direction"],
+    a: 2,
+    why: "Commitment, feedback and task complexity moderate the effect. The other three are mechanisms."
+  },
+  {
+    type: "Main argument",
+    tag: "Upper echelons",
+    q: "What does the 2007 upper echelons update mainly add to the 1984 paper?",
+    opts: [
+      "A different unit of analysis",
+      "Moderators that say when the filter matters more or less",
+      "A resource dependence mechanism",
+      "Evidence that top managers do not matter"
+    ],
+    a: 1,
+    why: "Discretion, job demands, power distribution, behavioural integration and uncertainty."
+  },
+  {
+    type: "Main argument",
+    tag: "Attention-based view",
+    q: "Which is one of the three principles of the attention-based view?",
+    opts: ["Situated attention", "Asset specificity", "Bounded discretion", "Decoupling"],
+    a: 0,
+    why: "The three principles are focus of attention, situated attention, and structural distribution of attention."
+  },
+  {
+    type: "Main argument",
+    tag: "Goal setting",
+    q: "Why do specific and difficult goals raise performance?",
+    opts: [
+      "They make the task simpler",
+      "They direct attention, raise effort, increase persistence and encourage strategy",
+      "They remove the need for feedback",
+      "They guarantee commitment"
+    ],
+    a: 1,
+    why: "Four mechanisms. On complex tasks the gain depends mainly on strategy, and commitment and feedback still matter."
+  },
+  {
+    type: "Main argument",
+    tag: "Bacharach",
+    q: "What is the test Bacharach applies to a theory?",
+    opts: [
+      "Whether it has been published in a top journal",
+      "Whether it forbids some observation, so it can be rejected",
+      "Whether it uses quantitative data",
+      "Whether it is widely cited"
+    ],
+    a: 1,
+    why: "Falsifiability. A theory can be rejected, never confirmed."
+  },
+
+  /* ---------- comparison ---------- */
+  {
+    type: "Comparison",
+    tag: "ABV versus upper echelons",
+    q: "What is the main difference between the attention-based view and upper echelons on limited information processing?",
+    opts: [
+      "Upper echelons locates the filter in top team backgrounds; the attention-based view locates it in organisational attention structures",
+      "Upper echelons denies bounded rationality; the attention-based view accepts it",
+      "The attention-based view studies only CEOs; upper echelons studies the whole firm",
+      "Both locate the filter in the same place but use different data"
+    ],
+    a: 0,
+    why: "This is the comparison he read out. Upper echelons uses demographics as proxies for cognition; the attention-based view argues attention is structurally distributed."
+  },
+  {
+    type: "Comparison",
+    tag: "ABV versus upper echelons",
+    q: "On rationality, upper echelons assumes bounded rationality, while the attention-based view assumes...",
+    opts: [
+      "full rationality",
+      "situated attention, where rationality is local to the issues being attended to",
+      "no rationality at all",
+      "formal rationality"
+    ],
+    a: 1,
+    why: "ABV's rationality is situated. What is rational depends on the issues and answers a position is attending to."
+  },
+  {
+    type: "Comparison",
+    tag: "Weber versus Simon",
+    q: "Weber's formal rationality differs from Simon's bounded rationality because...",
+    opts: [
+      "Weber describes rule-following in a social order; Simon describes limits inside the individual decision",
+      "Weber denies that rules matter; Simon focuses on rules",
+      "Weber studies profit; Simon studies legitimacy",
+      "They are the same concept with different names"
+    ],
+    a: 0,
+    why: "They are not rivals. A bureaucracy is full of boundedly rational people following formal rules."
+  },
+  {
+    type: "Comparison",
+    tag: "TCE versus RDT versus institutional",
+    q: "TCE, RDT and institutional theory differ mainly in the outcome they explain: efficiency, ...",
+    opts: ["power, and legitimacy", "profit, and growth", "innovation, and learning", "authority, and hierarchy"],
+    a: 0,
+    why: "TCE explains the boundary by efficiency, RDT explains autonomy by power, and institutional theory explains survival by legitimacy."
+  },
+  {
+    type: "Comparison",
+    tag: "Goal setting versus BTOF",
+    q: "Goal setting and BTOF both talk about goals, but...",
+    opts: [
+      "goal setting treats goals as a performance lever; BTOF treats them as an outcome of a coalition",
+      "goal setting denies that feedback matters; BTOF studies only feedback",
+      "BTOF says goals never affect performance",
+      "they are the same theory applied to different data"
+    ],
+    a: 0,
+    why: "Goal setting asks how to motivate. BTOF asks how goals are formed and why firms satisfice."
+  },
+  {
+    type: "Comparison",
+    tag: "Escalation versus BTOF",
+    q: "When performance falls short, BTOF predicts search while escalation predicts persistence. Escalation becomes more likely when...",
+    opts: [
+      "responsibility is diffuse and the decision is reversible",
+      "the decision-maker is personally responsible, the decision is hard to reverse, and the shortfall is severe",
+      "the shortfall is small and near the aspiration level",
+      "the project is new and no money has been spent"
+    ],
+    a: 1,
+    why: "Those conditions shift the prediction toward escalation. Diffuse responsibility and reversibility shift it toward problemistic search."
+  },
+  {
+    type: "Comparison",
+    tag: "RDT versus RBV",
+    q: "RDT and RBV differ because...",
+    opts: [
+      "RDT is outside-in constraint; RBV is inside-out advantage",
+      "RDT is inside-out; RBV is outside-in",
+      "both explain the same thing in the same direction",
+      "RBV studies dependence; RDT studies VRIO"
+    ],
+    a: 0,
+    why: "RBV asks why some firms outperform others from the inside. RDT asks why some firms are constrained by others."
+  },
+  {
+    type: "Comparison",
+    tag: "Upper echelons 1984 versus 2007",
+    q: "Upper echelons 1984 and 2007 differ because the later paper...",
+    opts: [
+      "abandons the filter mechanism",
+      "adds moderators and boundary conditions",
+      "changes the unit of analysis to the individual CEO",
+      "denies that demographics are proxies"
+    ],
+    a: 1,
+    why: "The 1984 paper gives the mechanism. The 2007 update says when it is stronger or weaker."
+  },
+
+  /* ---------- application ---------- */
+  {
+    type: "Application",
+    tag: "Institutional theory",
+    q: "A university adopts an accreditation process mostly because peer universities have done so and it is unclear what improves learning. Which mechanism?",
+    opts: ["Coercive isomorphism", "Mimetic isomorphism", "Normative isomorphism", "Competitive isomorphism"],
+    a: 1,
+    why: "Uncertainty plus copying prestigious peers is mimetic. Coercive comes from regulation, normative from professional standards."
+  },
+  {
+    type: "Application",
+    tag: "Resource dependence",
+    q: "A delivery-only restaurant accepts a 25 per cent commission from a platform. Which theory best explains why it accepts terms it cannot set?",
+    opts: ["Institutional theory", "Resource dependence theory", "Goal setting", "Upper echelons"],
+    a: 1,
+    why: "The platform is important, has discretion, and is concentrated. The restaurant's response aims at the dependence, not at efficiency."
+  },
+  {
+    type: "Application",
+    tag: "Transaction cost economics",
+    q: "A car maker buys a supplier after the supplier installs a machine tooled only for the car maker's model. Which theory explains the integration?",
+    opts: ["Transaction cost economics", "Institutional theory", "The attention-based view", "Goal setting"],
+    a: 0,
+    why: "The specific investment is sunk, alternatives fall, and the relationship becomes bilateral. Integration is justified by governance cost."
+  },
+  {
+    type: "Application",
+    tag: "Escalation of commitment",
+    q: "A manager keeps funding a failing project because stopping would admit that the earlier investment was wasted. Which theory?",
+    opts: ["Escalation of commitment", "Resource dependence", "Institutional theory", "Simon's satisficing"],
+    a: 0,
+    why: "Self-justification. Sunk costs are irrelevant to a rational choice and central to escalation."
+  },
+  {
+    type: "Application",
+    tag: "Institutional theory",
+    q: "A government requires every factory in a sector to install a safety office. Which isomorphism?",
+    opts: ["Coercive", "Mimetic", "Normative", "Competitive"],
+    a: 0,
+    why: "Coercive isomorphism comes from regulation or dependence on a powerful actor."
+  },
+  {
+    type: "Application",
+    tag: "Upper echelons",
+    q: "A new CEO's functional background shapes which acquisitions the firm pursues. Which theory?",
+    opts: ["Upper echelons", "Transaction cost economics", "Resource dependence", "Institutional theory"],
+    a: 0,
+    why: "Backgrounds proxy for cognitive base and values, which filter what executives notice and choose."
+  },
+  {
+    type: "Application",
+    tag: "Attention-based view",
+    q: "A firm with the same data as a rival keeps missing a new technology because no position owns the issue and no meeting carries it. Which theory?",
+    opts: ["The attention-based view", "Resource dependence", "Institutional theory", "Escalation"],
+    a: 0,
+    why: "Attention structures decide which issues reach decision-makers. Channels and positions matter more than exhortation."
+  },
+  {
+    type: "Application",
+    tag: "Goal setting",
+    q: "A sales team told to 'do your best' underperforms a team given a specific, difficult target. Which theory explains this?",
+    opts: ["Goal setting", "Upper echelons", "Institutional theory", "Resource dependence"],
+    a: 0,
+    why: "Specific and difficult goals beat do-your-best through direction, effort, persistence and strategy."
+  },
+  {
+    type: "Application",
+    tag: "Upper echelons and ABV",
+    q: "Two firms face the same environment, but one notices a threat and the other does not. Which pair of theories is most directly relevant?",
+    opts: [
+      "Upper echelons and the attention-based view",
+      "TCE and RDT",
+      "Institutional theory and goal setting",
+      "Escalation and BTOF"
+    ],
+    a: 0,
+    why: "Both explain differences in what gets noticed: through top team backgrounds and through attention structures."
+  },
+  {
+    type: "Application",
+    tag: "Resource dependence",
+    q: "A star footballer and the league both depend heavily on each other. What does RDT predict about power?",
+    opts: [
+      "The league has all the power because it is larger",
+      "The player has all the power because of fame",
+      "Power is small because the dependence is mutual and roughly symmetric",
+      "Power cannot be analysed without TCE"
+    ],
+    a: 2,
+    why: "Power is the difference between the two dependencies. High absolute dependence in both directions can leave little asymmetry."
+  }
+];

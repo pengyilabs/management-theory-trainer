@@ -284,6 +284,26 @@ body.home main{padding:0 0 60px}
 .opt.locked{cursor:default}
 .why{font-size:13.5px;line-height:1.55;color:var(--ink-soft);background:var(--paper-3);border-radius:8px;padding:9px 11px;margin-top:10px}
 .why b{color:var(--ink)}
+
+/* ---------- exam practice ---------- */
+.practice-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.practice-head h2{margin:0;font-size:24px}
+.practice-score{font-size:12.5px;color:var(--muted)}
+.practice-score b{font-size:20px;color:var(--ink);font-family:var(--serif)}
+.practice-filters{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 12px}
+.pfilter{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer}
+.pfilter:hover{border-color:var(--line-strong)}
+.pfilter.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.practice-bar{height:6px;background:var(--paper-3);border-radius:99px;overflow:hidden;margin:0 0 18px}
+.practice-bar i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.practice-card{margin:0}
+.practice-card .q-num{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.practice-card .q-num .pill{font-size:10px}
+.practice-card .q-num .marks{margin-left:auto;letter-spacing:.04em}
+.practice-next{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.practice-summary{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:34px 24px;text-align:center}
+.practice-summary .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.practice-summary .big{font-family:var(--serif);font-size:52px;font-weight:700;color:var(--teal);line-height:1.1;margin:8px 0 2px}
 textarea.answer{width:100%;min-height:110px;resize:vertical;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:14.5px;line-height:1.6}
 textarea.answer:focus{outline:2px solid #9dc4be;outline-offset:1px}
 .model{background:var(--teal-soft);border:1px solid #bcd6d1;border-radius:9px;padding:12px 14px;margin-top:10px;font-size:14.5px;line-height:1.6;color:#173f3b}
@@ -370,7 +390,7 @@ footer p{margin:0 0 6px}
       <div class="side-label">Modules</div>
       <div id="side-steps"></div>
       <div class="side-label">Exam tools</div>
-      <button class="side-item" data-side="exam" data-nav="exam">Exam</button>
+      <button class="side-item" data-side="exam" data-nav="exam">Exam practice</button>
       <button class="side-item" data-side="cheat" data-nav="cheat">Cheat sheet</button>
     </nav>
     <div class="side-foot">
@@ -407,9 +427,9 @@ footer p{margin:0 0 6px}
   </div>
 </div>
 
-<script src="js/modules-a.js"></script>
-<script src="js/modules-b.js"></script>
-<script src="js/exam-data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/modules-a.js?v=3"></script>
+<script src="js/modules-b.js?v=3"></script>
+<script src="js/exam-data.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

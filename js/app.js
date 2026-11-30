@@ -3,32 +3,19 @@
   "use strict";
 
   var MODULES = window.MODULES || [];
-  var EXAM = window.EXAM || { easy: [], compare: [], apply: [] };
+  var PRACTICE = window.PRACTICE || [];
   var KEY = "mt_steps_v3";
-  var MOCK_SECONDS = 120 * 60;
 
   var data = load();
   var state = { view: "home", moduleId: null, step: 0, examTab: "brief" };
-  var mock = {
-    paper: null,
-    answers: {},
-    scores: {},
-    revealed: false,
-    started: false,
-    remaining: MOCK_SECONDS,
-    saved: false
-  };
-  var timerId = null;
+  var practice = { order: [], idx: 0, answers: {}, filter: "All", done: false };
 
   function load() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY));
-      if (d && d.done) {
-        d.mock = d.mock || { best: null, attempts: [] };
-        return d;
-      }
+      if (d && d.done) return d;
     } catch (e) {}
-    return { done: {}, mock: { best: null, attempts: [] } };
+    return { done: {} };
   }
 
   function save() {
@@ -43,13 +30,13 @@
     for (var i = 0; i < MODULES.length; i++) if (MODULES[i].id === id) return MODULES[i];
     return null;
   }
-  function pick(arr, n) {
+  function shuffle(arr) {
     var c = arr.slice();
     for (var i = c.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var t = c[i]; c[i] = c[j]; c[j] = t;
     }
-    return c.slice(0, n);
+    return c;
   }
 
   function recOf(id, i) {
@@ -103,7 +90,7 @@
     } else {
       state.view = view;
       if (view === "exam") state.examTab = tab || "brief";
-      if (view === "exam" && state.examTab === "mock") ensurePaper();
+      if (view === "exam" && state.examTab === "practice") ensurePractice();
     }
     closeMenu();
     render(false);
@@ -163,7 +150,7 @@
         var si = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
         title = m.steps[si].t;
       }
-    } else if (state.view === "exam") title = state.examTab === "mock" ? "Mock paper" : "Exam";
+    } else if (state.view === "exam") title = state.examTab === "practice" ? "Exam practice" : "Exam";
     else if (state.view === "cheat") title = "Cheat sheet";
     var mt = $("#mobile-title");
     if (mt) mt.textContent = title;
@@ -196,7 +183,6 @@
     app.innerHTML = html;
     syncChrome();
     if (preserve) window.scrollTo(0, y);
-    if (state.view === "exam" && state.examTab === "mock") updateMockTotal();
   }
 
   /* ---------------- home ---------------- */
@@ -224,8 +210,8 @@
     h += "</div>";
 
     h += '<div class="chooser-exam">';
-    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>Five questions, two hours, open book. Read the guide, or sit a full mock paper.</p></div>';
-    h += '<div class="row"><button class="btn ghost" data-nav="exam" data-tab="brief">Exam guide</button><button class="btn" data-nav="exam" data-tab="mock">Mock paper</button></div>';
+    h += '<div><div class="k">Exam</div><h2>Friday 4 December, 10:00, A307</h2><p>Five questions, two hours, open book. Read the guide, or practise with exam-style questions.</p></div>';
+    h += '<div class="row"><button class="btn ghost" data-nav="exam" data-tab="brief">Exam guide</button><button class="btn" data-nav="exam" data-tab="practice">Practice questions</button></div>';
     h += "</div>";
     h += "</div>";
     return h;
@@ -313,7 +299,7 @@
     h += '<div class="hook" style="margin:14px 0"><div class="k">How he asks it</div><p>' + m.hook + "</p></div>";
     h += '<div class="row">';
     if (nm) h += '<button class="btn primary" data-nav="module" data-id="' + nm.id + '">Next module: ' + nm.title + " →</button>";
-    h += '<button class="btn teal" data-nav="exam" data-tab="mock">Sit the mock paper</button>';
+    h += '<button class="btn teal" data-nav="exam" data-tab="practice">Practise exam questions</button>';
     h += '<button class="btn ghost" data-nav="home">All modules</button>';
     h += "</div></div>";
     return h;
@@ -328,9 +314,9 @@
     h += '<p class="lede">From the official notice and his briefing in the final class. The same material sits inside each module, one step at a time.</p>';
     h += '<div class="tabs" role="tablist">';
     h += tabBtn("brief", "What he asks", state.examTab === "brief");
-    h += tabBtn("mock", "Mock paper", state.examTab === "mock");
+    h += tabBtn("practice", "Practice", state.examTab === "practice");
     h += "</div>";
-    h += state.examTab === "mock" ? examMock() : examBrief();
+    h += state.examTab === "practice" ? examPractice() : examBrief();
     return h;
   }
 
@@ -378,7 +364,7 @@
     h += "</div>";
 
     h += '<div class="hook" style="margin-top:26px"><div class="k">What the paper rewards</div><p>Understanding, not memory. Three answers can come straight from the slides. The comparison and the application are where you show that you can use a theory on a case you have not seen before.</p></div>';
-    h += '<div class="row" style="margin-top:22px"><button class="btn teal" data-action="exam-tab" data-tab="mock">Sit the mock paper</button></div>';
+    h += '<div class="row" style="margin-top:22px"><button class="btn teal" data-action="exam-tab" data-tab="practice">Start practising</button></div>';
     return h;
   }
 
@@ -427,112 +413,103 @@
     return '<div class="cheat"><h3>' + t + "</h3><p>" + d + "</p></div>";
   }
 
-  /* ---------------- mock exam ---------------- */
+  /* ---------------- exam practice ---------------- */
 
-  function ensurePaper() {
-    if (mock.paper) return;
-    var easy = pick(EXAM.easy, 3);
-    var comp = pick(EXAM.compare, 1);
-    var app = pick(EXAM.apply, 1);
-    mock.paper = [];
-    easy.forEach(function (e) { mock.paper.push({ kind: "Easy recall", tag: e.tag, q: e.q, model: e.model }); });
-    comp.forEach(function (e) { mock.paper.push({ kind: "Comparison", tag: e.tag, q: e.q, model: e.model }); });
-    app.forEach(function (e) { mock.paper.push({ kind: "Application", tag: e.tag, q: e.q, model: e.model }); });
+  function buildPractice(filter) {
+    practice.filter = filter;
+    var pool = [];
+    PRACTICE.forEach(function (q, i) {
+      if (filter === "All" || q.type === filter) pool.push(i);
+    });
+    practice.order = shuffle(pool);
+    practice.idx = 0;
+    practice.answers = {};
+    practice.done = false;
   }
 
-  function examMock() {
-    ensurePaper();
-    var h = "";
-    h += '<p class="lede" style="margin-top:0">Three easy recall questions, one comparison, one application. The paper is drawn at random. Write full answers, reveal the models, and mark yourself out of 20 per question.</p>';
+  function ensurePractice() {
+    if (!practice.order.length) buildPractice(practice.filter);
+  }
 
-    h += '<div class="timer-bar no-print"><div><div class="small" style="color:#aab6c4;letter-spacing:.1em;text-transform:uppercase">Time left</div><div class="timer" id="timer">' + fmtTime(mock.remaining) + '</div></div><div class="spacer"></div>';
-    h += '<button class="btn sm" id="timer-btn" data-action="timer-toggle">' + (timerId ? "Pause" : (mock.started ? "Resume" : "Start timer")) + "</button>";
-    h += '<button class="btn sm" data-action="timer-reset">Reset</button>';
-    h += '<button class="btn sm" data-action="new-paper">New paper</button>';
+  function practiceScore() {
+    var n = 0;
+    practice.order.forEach(function (_, i) {
+      var r = practice.answers[i];
+      if (r && r.ok) n++;
+    });
+    return n;
+  }
+
+  function examPractice() {
+    ensurePractice();
+    var total = practice.order.length;
+    if (!total) return "<p>No questions in this category.</p>";
+    if (practice.done) return practiceSummary(total);
+
+    var q = PRACTICE[practice.order[practice.idx]];
+    var rec = practice.answers[practice.idx];
+    var types = ["All", "Definition", "Which theory", "Main argument", "Comparison", "Application"];
+    var h = "";
+
+    h += '<div class="practice-head"><div><h2>Exam practice</h2><p class="note" style="margin:4px 0 0">Built from the questions he said he will ask. Choose an answer, then read why it is right or wrong.</p></div>';
+    h += '<div class="practice-score"><b>' + practiceScore() + "</b> correct</div></div>";
+
+    h += '<div class="practice-filters">';
+    types.forEach(function (t) {
+      h += '<button class="pfilter' + (practice.filter === t ? " on" : "") + '" data-action="practice-filter" data-filter="' + t + '">' + t + "</button>";
+    });
     h += "</div>";
 
-    mock.paper.forEach(function (q, i) {
-      h += '<div class="q-card mock-q">';
-      h += '<div class="q-num"><span class="pill">' + q.kind + '</span><span>' + q.tag + '</span><span class="marks">20 marks</span></div>';
-      h += '<p class="q-text">' + q.q + "</p>";
-      h += '<textarea class="answer" data-mock-text data-q="' + i + '" placeholder="Write your answer here. Define, state the main arguments, then analyse the specific question.">' + esc(mock.answers[i] || "") + "</textarea>";
-      if (mock.revealed) {
-        h += '<div class="model"><div class="k">Model answer</div>' + q.model + "</div>";
-        h += '<div class="score-row"><label>Your mark</label><input type="range" min="0" max="20" step="1" value="' + (mock.scores[i] || 0) + '" data-mock-score data-q="' + i + '"><output data-out="' + i + '">' + (mock.scores[i] || 0) + " / 20</output></div>";
-      }
-      h += "</div>";
-    });
+    h += '<div class="practice-bar"><i style="width:' + Math.round((practice.idx / total) * 100) + '%"></i></div>';
 
-    if (!mock.revealed) {
-      h += '<div class="row" style="margin-top:16px"><button class="btn teal" data-action="mock-reveal">Finish and mark</button><button class="btn ghost" data-action="new-paper">Start a new paper</button></div>';
-      h += '<p class="note" style="margin-top:10px">Open book means your notes are allowed. Laptops and PADs are not allowed in the real room.</p>';
+    h += '<div class="q-card practice-card">';
+    h += '<div class="q-num"><span class="pill">' + q.type + "</span><span>" + q.tag + '</span><span class="marks">' + (practice.idx + 1) + " / " + total + "</span></div>";
+    h += '<p class="q-text">' + esc(q.q) + "</p>";
+    h += '<div class="opts">';
+    q.opts.forEach(function (opt, oi) {
+      var cls = "opt";
+      if (rec) {
+        cls += " locked";
+        if (oi === q.a) cls += " correct";
+        else if (rec.c === oi) cls += " wrong";
+      }
+      h += '<button class="' + cls + '" data-action="practice-answer" data-opt="' + oi + '"><span class="letter">' + "ABCD".charAt(oi) + "</span>" + esc(opt) + "</button>";
+    });
+    h += "</div>";
+
+    if (!rec) {
+      h += '<div class="practice-next"><button class="btn sm ghost" data-action="practice-show">Show the answer</button><span></span></div>';
+    } else if (rec.seen) {
+      h += '<div class="why"><b>The correct answer is ' + "ABCD".charAt(q.a) + ".</b> " + q.why + "</div>";
+      h += '<div class="practice-next"><span class="note">Not counted as correct.</span>' + nextBtn(total) + "</div>";
+    } else if (rec.ok) {
+      h += '<div class="why ok"><b>Correct.</b> ' + q.why + "</div>";
+      h += '<div class="practice-next"><span></span>' + nextBtn(total) + "</div>";
     } else {
-      h += '<div class="total-box"><div><div class="small" style="color:#aab6c4;letter-spacing:.1em;text-transform:uppercase">Your total</div><div class="v" id="mock-total">0 / 100</div></div><div class="row"><button class="btn" data-action="save-attempt">Save attempt</button><button class="btn ghost" data-action="new-paper">New paper</button></div></div>';
-      h += '<p class="note" style="margin-top:10px">Mark honestly. The point is to find the gap before the room does. Saved attempts appear on the home page.</p>';
+      h += '<div class="why bad"><b>Not quite. The correct answer is ' + "ABCD".charAt(q.a) + ".</b> " + q.why + "</div>";
+      h += '<div class="practice-next"><span></span>' + nextBtn(total) + "</div>";
     }
+    h += "</div>";
     return h;
   }
 
-  function fmtTime(s) {
-    s = Math.max(0, s);
-    var hh = Math.floor(s / 3600);
-    var mm = Math.floor((s % 3600) / 60);
-    var ss = s % 60;
-    function p(n) { return (n < 10 ? "0" : "") + n; }
-    return hh + ":" + p(mm) + ":" + p(ss);
+  function nextBtn(total) {
+    var last = practice.idx === total - 1;
+    return '<button class="btn primary" data-action="practice-next">' + (last ? "See result →" : "Next question →") + "</button>";
   }
 
-  function updateTimerUI() {
-    var el = $("#timer");
-    if (!el) return;
-    el.textContent = fmtTime(mock.remaining);
-    el.classList.toggle("warn", mock.remaining <= 10 * 60);
-  }
-
-  function startTimer() {
-    if (timerId || mock.remaining <= 0) return;
-    mock.started = true;
-    timerId = setInterval(function () {
-      mock.remaining--;
-      if (mock.remaining <= 0) {
-        mock.remaining = 0;
-        stopTimer();
-      }
-      updateTimerUI();
-    }, 1000);
-    var btn = $("#timer-btn");
-    if (btn) btn.textContent = "Pause";
-  }
-
-  function stopTimer() {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    var btn = $("#timer-btn");
-    if (btn) btn.textContent = mock.started ? "Resume" : "Start timer";
-  }
-
-  function updateMockTotal() {
-    if (!mock.revealed) return;
-    var total = 0;
-    mock.paper.forEach(function (q, i) { total += (mock.scores[i] || 0); });
-    var el = $("#mock-total");
-    if (el) el.textContent = total + " / 100";
-    mock.paper.forEach(function (q, i) {
-      var out = document.querySelector('[data-out="' + i + '"]');
-      if (out) out.textContent = (mock.scores[i] || 0) + " / 20";
-    });
-  }
-
-  function newPaper() {
-    mock.paper = null;
-    mock.answers = {};
-    mock.scores = {};
-    mock.revealed = false;
-    mock.started = false;
-    mock.remaining = MOCK_SECONDS;
-    mock.saved = false;
-    stopTimer();
-    render(false);
-    window.scrollTo(0, 0);
+  function practiceSummary(total) {
+    var score = practiceScore();
+    var pct = Math.round((score / total) * 100);
+    var note = pct >= 80 ? "That is exam-ready on these questions." : pct >= 60 ? "Close. Reread the explanations for the ones you missed." : "Go back to the modules, then run this again.";
+    var h = "";
+    h += '<div class="practice-summary">';
+    h += '<div class="k">Practice complete</div>';
+    h += '<div class="big">' + score + " / " + total + "</div>";
+    h += '<p class="lede" style="margin:8px auto 0">' + pct + " per cent. " + note + "</p>";
+    h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" data-action="practice-restart">Practise again</button><button class="btn ghost" data-action="exam-tab" data-tab="brief">Back to the exam guide</button></div>';
+    h += "</div>";
+    return h;
   }
 
   /* ---------------- events ---------------- */
@@ -562,7 +539,7 @@
 
     if (action === "exam-tab") {
       state.examTab = el.getAttribute("data-tab");
-      if (state.examTab === "mock") ensurePaper();
+      if (state.examTab === "practice") ensurePractice();
       render(false);
       window.scrollTo(0, 0);
       return;
@@ -623,48 +600,48 @@
 
     if (action === "print") { window.print(); return; }
 
-    if (action === "timer-toggle") {
-      if (timerId) stopTimer(); else startTimer();
-      return;
-    }
-    if (action === "timer-reset") {
-      stopTimer();
-      mock.started = false;
-      mock.remaining = MOCK_SECONDS;
-      updateTimerUI();
-      var btn = $("#timer-btn");
-      if (btn) btn.textContent = "Start timer";
-      return;
-    }
-    if (action === "new-paper") { newPaper(); return; }
-    if (action === "mock-reveal") {
-      mock.revealed = true;
-      stopTimer();
+    if (action === "practice-answer") {
+      if (practice.done || practice.answers[practice.idx]) return;
+      var oi = +el.getAttribute("data-opt");
+      var pq = PRACTICE[practice.order[practice.idx]];
+      practice.answers[practice.idx] = { c: oi, ok: oi === pq.a, seen: false };
       render(true);
-      var firstModel = $(".mock-q .model");
-      if (firstModel) firstModel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (action === "save-attempt") {
-      var total = 0;
-      mock.paper.forEach(function (q, i) { total += (mock.scores[i] || 0); });
-      if (data.mock.best === null || total > data.mock.best) data.mock.best = total;
-      data.mock.attempts.push({ date: new Date().toISOString().slice(0, 10), score: total });
-      if (data.mock.attempts.length > 20) data.mock.attempts.shift();
-      save();
-      mock.saved = true;
-      el.textContent = "Saved";
-      return;
-    }
-  });
 
-  document.addEventListener("input", function (e) {
-    var t = e.target;
-    if (t.matches("[data-mock-text]")) {
-      mock.answers[+t.getAttribute("data-q")] = t.value;
-    } else if (t.matches("[data-mock-score]")) {
-      mock.scores[+t.getAttribute("data-q")] = +t.value;
-      updateMockTotal();
+    if (action === "practice-show") {
+      if (practice.done || practice.answers[practice.idx]) return;
+      practice.answers[practice.idx] = { c: null, ok: false, seen: true };
+      render(true);
+      return;
+    }
+
+    if (action === "practice-next") {
+      if (!practice.answers[practice.idx]) return;
+      if (practice.idx < practice.order.length - 1) {
+        practice.idx++;
+        render(false);
+        window.scrollTo(0, 0);
+      } else {
+        practice.done = true;
+        render(false);
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+
+    if (action === "practice-restart") {
+      buildPractice(practice.filter);
+      render(false);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (action === "practice-filter") {
+      buildPractice(el.getAttribute("data-filter"));
+      render(false);
+      window.scrollTo(0, 0);
+      return;
     }
   });
 
