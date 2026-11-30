@@ -7,8 +7,35 @@
   var KEY = "mt_trainer_v1";
   var MOCK_SECONDS = 120 * 60;
 
+  var SUBS = {
+    theory: ["Definition", "The test", "Constructs and variables", "Falsifiability", "Contribution"],
+    weber: ["Why authority", "Three types", "Bureaucracy", "Predictability", "Rationality"],
+    simon: ["Economic man", "Satisficing", "Facts and values", "Decision premises", "Limits and AI"],
+    rdt: ["The claim", "Power asymmetry", "Determinants", "Responses", "Versus RBV"],
+    tce: ["Make or buy", "Assumptions", "Three attributes", "Transformation", "Two gaps", "Hybrids"],
+    institutional: ["Legitimacy", "Myth and ceremony", "Isomorphism", "Decoupling", "Distinctiveness", "Limits"],
+    behavioral: ["Coalition", "Quasi-resolution", "Uncertainty", "Search", "Escalation", "Escalation vs BTOF"],
+    echelons: ["The claim", "The filter", "The team", "Proxies", "Moderators", "Is it a theory"],
+    abv: ["Scarcity", "Definition", "Principles", "The loop", "Comparison"],
+    goals: ["The claim", "Specific vs difficult", "Mechanisms", "Moderators", "Dark side"]
+  };
+
+  var STEP_EXAM = {
+    theory: { easy: ["Theory"], compare: [], apply: ["Open application"] },
+    weber: { easy: ["Weber"], compare: ["Weber versus Simon"], apply: [] },
+    simon: { easy: ["Simon"], compare: ["Weber versus Simon"], apply: [] },
+    rdt: { easy: ["Resource dependence"], compare: ["TCE versus RDT versus institutional", "RDT versus RBV"], apply: ["Resource dependence and platforms"] },
+    tce: { easy: ["Transaction cost economics"], compare: ["TCE versus RDT versus institutional"], apply: [] },
+    institutional: { easy: ["Institutional theory"], compare: ["TCE versus RDT versus institutional"], apply: ["Institutional theory and CSR"] },
+    behavioral: { easy: ["Escalation of commitment"], compare: ["Goal setting versus BTOF", "Escalation versus BTOF"], apply: [] },
+    echelons: { easy: ["Upper echelons"], compare: ["ABV versus upper echelons"], apply: [] },
+    abv: { easy: ["Attention-based view"], compare: ["ABV versus upper echelons"], apply: ["Attention-based view and AI"] },
+    goals: { easy: ["Goal setting"], compare: ["Goal setting versus BTOF"], apply: ["Goal setting and research"] }
+  };
+
   var data = load();
-  var state = { view: "home", moduleId: null };
+  var state = { view: "home", moduleId: null, examTab: "brief", pendingSub: null, subOpen: {} };
+  var examReveal = {};
   var quizState = {};
   var mock = {
     paper: null,
@@ -58,14 +85,44 @@
     return c.slice(0, n);
   }
 
+  function subsFor(m) {
+    return SUBS[m.id] || m.sections.map(function (s) { return s.h; });
+  }
+
+  function stepQuestions(id) {
+    var map = STEP_EXAM[id];
+    if (!map) return [];
+    var out = [];
+    function add(tags, kind, pool) {
+      tags.forEach(function (tag) {
+        pool.forEach(function (q) {
+          if (q.tag === tag) out.push({ kind: kind, tag: q.tag, q: q.q, model: q.model });
+        });
+      });
+    }
+    add(map.easy || [], "Easy recall", EXAM.easy);
+    add(map.compare || [], "Comparison", EXAM.compare);
+    add(map.apply || [], "Application", EXAM.apply);
+    return out;
+  }
+
   /* ---------------- navigation ---------------- */
 
-  function navigate(view, id) {
+  function navigate(view, id, sub, tab) {
     state.view = view;
     if (id) state.moduleId = id;
+    if (view === "exam") state.examTab = tab || "brief";
+    if (view === "module" && id) state.subOpen[id] = true;
+    state.pendingSub = (sub === null || sub === undefined || sub === "") ? null : +sub;
     closeMenu();
     render(false);
-    window.scrollTo(0, 0);
+    if (state.pendingSub !== null) {
+      var target = document.getElementById("sec-" + state.moduleId + "-" + state.pendingSub);
+      if (target) target.scrollIntoView();
+      state.pendingSub = null;
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
 
   function syncChrome() {
@@ -77,10 +134,24 @@
 
     var stepsHtml = "";
     MODULES.forEach(function (m) {
+      var isActive = state.view === "module" && state.moduleId === m.id;
       var cls = "side-step";
-      if (state.view === "module" && state.moduleId === m.id) cls += " active";
+      if (isActive) cls += " active";
       if (data.taught[m.id]) cls += " done";
+      var open = state.subOpen[m.id] !== undefined ? state.subOpen[m.id] : isActive;
+      stepsHtml += '<div class="side-group' + (open ? " open" : "") + '">';
+      stepsHtml += '<div class="side-row">';
       stepsHtml += '<button class="' + cls + '" data-nav="module" data-id="' + m.id + '"><span class="n">' + m.num + '</span><span class="t">' + m.title + '</span>' + (data.taught[m.id] ? '<span class="dot">✓</span>' : "") + "</button>";
+      stepsHtml += '<button class="side-caret" data-action="toggle-subs" data-id="' + m.id + '" aria-label="Show sections">▸</button>';
+      stepsHtml += "</div>";
+      if (open) {
+        stepsHtml += '<div class="side-subs">';
+        subsFor(m).forEach(function (label, i) {
+          stepsHtml += '<button class="side-sub" data-nav="module" data-id="' + m.id + '" data-sub="' + i + '">' + label + "</button>";
+        });
+        stepsHtml += "</div>";
+      }
+      stepsHtml += "</div>";
     });
     var box = $("#side-steps");
     if (box) box.innerHTML = stepsHtml;
@@ -96,8 +167,7 @@
       var m = moduleById(state.moduleId);
       if (m) title = m.title;
     } else if (state.view === "topics") title = "Topics";
-    else if (state.view === "blueprint") title = "Exam blueprint";
-    else if (state.view === "mock") title = "Mock exam";
+    else if (state.view === "exam") title = state.examTab === "mock" ? "Mock paper" : "Exam";
     else if (state.view === "cheat") title = "Cheat sheet";
     var mt = $("#mobile-title");
     if (mt) mt.textContent = title;
@@ -125,13 +195,12 @@
     if (state.view === "home") html = viewHome();
     else if (state.view === "topics") html = viewTopics();
     else if (state.view === "module") html = viewModule(state.moduleId);
-    else if (state.view === "blueprint") html = viewBlueprint();
-    else if (state.view === "mock") html = viewMock();
+    else if (state.view === "exam") html = viewExam();
     else if (state.view === "cheat") html = viewCheat();
     app.innerHTML = html;
     syncChrome();
     if (preserve) window.scrollTo(0, y);
-    if (state.view === "mock") updateMockTotal();
+    if (state.view === "exam" && state.examTab === "mock") updateMockTotal();
   }
 
   /* ---------------- home ---------------- */
@@ -167,13 +236,13 @@
     h += stat("Mock exam best", (best === null || best === undefined ? "Not yet" : best + '<small> / 100</small>'), (best || 0) / 100, "Two hours, five questions.");
     h += "</div>";
 
-    h += '<div class="section-head"><div><h2>Study path</h2><p>Read the idea, the detail, the terms, then take the quiz. The exam hook tells you how he asks it.</p></div><button class="btn ghost sm" data-nav="blueprint">See the exam blueprint</button></div>';
+    h += '<div class="section-head"><div><h2>Study path</h2><p>Read the idea, the detail, the terms, then take the quiz. The exam hook tells you how he asks it.</p></div><button class="btn ghost sm" data-nav="exam">See the exam</button></div>';
     h += '<div class="grid cols">';
     MODULES.forEach(function (m) { h += moduleCard(m); });
     h += "</div>";
 
     h += '<div class="card" style="margin-top:24px">';
-    h += '<div class="spread"><div><h3 style="margin-bottom:4px">Ready to test under time?</h3><p class="muted" style="margin:0;font-size:14px">The mock draws three easy recall questions, one comparison, and one application. Two hours, open book.</p></div><button class="btn teal" data-nav="mock">Open the mock exam</button></div>';
+    h += '<div class="spread"><div><h3 style="margin-bottom:4px">Ready to test under time?</h3><p class="muted" style="margin:0;font-size:14px">The mock draws three easy recall questions, one comparison, and one application. Two hours, open book.</p></div><button class="btn teal" data-nav="exam" data-tab="mock">Open the mock exam</button></div>';
     h += "</div>";
     return h;
   }
@@ -230,8 +299,8 @@
     h += '<div class="idea"><div class="k">The one idea</div><p>' + m.idea + "</p></div>";
 
     h += '<div class="teach">';
-    m.sections.forEach(function (s) {
-      h += "<h2>" + s.h + "</h2>";
+    m.sections.forEach(function (s, i) {
+      h += '<h2 id="sec-' + m.id + '-' + i + '">' + s.h + "</h2>";
       (s.p || []).forEach(function (p) { h += "<p>" + p + "</p>"; });
       if (s.list && s.list.length) {
         h += "<ul>";
@@ -250,10 +319,35 @@
 
     h += '<div class="hook"><div class="k">How he asks it</div><p>' + m.hook + "</p></div>";
 
+    h += examBlock(m);
+
     h += '<div class="row"><button class="btn ' + (data.taught[id] ? "ghost" : "primary") + '" data-action="toggle-taught" data-id="' + id + '">' + (data.taught[id] ? "Mark as not taught" : "Mark as taught") + "</button>";
-    h += '<button class="btn ghost" data-action="goto-mock">Go to the mock exam</button></div>';
+    h += '<button class="btn ghost" data-action="goto-mock">Sit the mock paper</button></div>';
 
     h += quizBlock(m, qs);
+    return h;
+  }
+
+  function examBlock(m) {
+    var list = stepQuestions(m.id);
+    if (!list.length) return "";
+    var h = "";
+    h += '<section class="exam-in-step">';
+    h += '<div class="quiz-title"><h2>What he can ask on this</h2><span class="small muted">' + list.length + (list.length === 1 ? " question" : " questions") + "</span></div>";
+    h += '<p class="small muted" style="margin-top:4px">From his final-class list and the revision slides. Answer it in your head first, then reveal the model.</p>';
+    list.forEach(function (q, i) {
+      var key = m.id + ":" + i;
+      h += '<div class="q-card exam-q">';
+      h += '<div class="q-head">' + q.kind + " · " + q.tag + "</div>";
+      h += '<p class="q-text">' + q.q + "</p>";
+      if (examReveal[key]) {
+        h += '<div class="model"><div class="k">Model answer</div>' + q.model + "</div>";
+      } else {
+        h += '<button class="btn sm" data-action="reveal-exam" data-module="' + m.id + '" data-q="' + i + '">Reveal model answer</button>';
+      }
+      h += "</div>";
+    });
+    h += "</section>";
     return h;
   }
 
@@ -336,15 +430,28 @@
     return h;
   }
 
-  /* ---------------- blueprint ---------------- */
+  /* ---------------- exam ---------------- */
 
-  function viewBlueprint() {
+  function viewExam() {
     var h = "";
-    h += '<div class="kicker">What he actually said</div>';
-    h += "<h1>The exam blueprint</h1>";
-    h += '<p class="lede">From the official notice and his briefing in the final class. This is the shape to rehearse, not a guess.</p>';
+    h += '<div class="kicker">Five questions, two hours, open book</div>';
+    h += "<h1>The exam</h1>";
+    h += '<p class="lede">From the official notice and his briefing in the final class. The same questions sit inside each step, next to the theory they test.</p>';
+    h += '<div class="tabs" role="tablist">';
+    h += tabBtn("brief", "What he asks", state.examTab === "brief");
+    h += tabBtn("mock", "Mock paper", state.examTab === "mock");
+    h += "</div>";
+    h += state.examTab === "mock" ? examMock() : examBrief();
+    return h;
+  }
 
-    h += '<div class="bp-hero" style="margin-top:22px">';
+  function tabBtn(key, label, on) {
+    return '<button class="tab' + (on ? " active" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-action="exam-tab" data-tab="' + key + '">' + label + "</button>";
+  }
+
+  function examBrief() {
+    var h = "";
+    h += '<div class="bp-hero">';
     h += '<div class="card"><h2 style="font-size:20px">The paper</h2><table class="format-table">';
     h += row("Date", "Friday 4 December 2026");
     h += row("Time", "10:00 to 12:00, two hours");
@@ -361,7 +468,7 @@
     h += '<p class="small muted">The expected structure is his: define the concept, state the theory’s main arguments, then analyse the specific question. It is not a memory test. If you understand the theory, the answer writes itself.</p>';
     h += "</div></div>";
 
-    h += '<div class="section-head" style="margin-top:30px"><div><h2>The six questions he read out</h2><p>These are the best guide to the real paper. The first three are recall, the fourth and fifth are analysis, the sixth is open.</p></div></div>';
+    h += '<div class="section-head" style="margin-top:30px"><div><h2>The six questions he read out</h2><p>These are the best guide to the real paper. Each one opens the step that teaches it.</p></div></div>';
     h += '<div class="qmap">';
     h += qrow(1, "In which theory do we talk about coupling? Define decoupling.", "Easy · Institutional theory · Topic 6", "institutional");
     h += qrow(2, "What are the sources of authority according to Weber?", "Easy · Weber · Topic 2", "weber");
@@ -369,25 +476,6 @@
     h += qrow(4, "What are the important attributes of a transaction?", "More challenging · TCE · Topic 5", "tce");
     h += qrow(5, "Compare the attention-based view and upper echelons on limited information processing and on rationality.", "Comparison · Topics 8 and 9", "echelons");
     h += qrow(6, "Apply a theory to your own research programme.", "Open · Any theory", "abv");
-    h += "</div>";
-
-    h += '<div class="section-head" style="margin-top:30px"><div><h2>The likely easy pool</h2><p>Definitions he can ask cold. Learn one sentence each.</p></div></div>';
-    h += '<div class="card"><div class="grid two">';
-    h += listBlock("Institutional theory", ["Legitimacy", "Isomorphism: coercive, mimetic, normative", "Decoupling", "Optimal distinctiveness"]);
-    h += listBlock("Weber and Simon", ["Three sources of authority", "Formal versus substantive rationality", "Bounded rationality and satisficing", "Aspiration level", "Means-ends chain"]);
-    h += listBlock("Environment and the firm", ["Resource importance, discretion, concentration", "Asset specificity and the fundamental transformation", "ΔC and ΔG", "Hybrid governance"]);
-    h += listBlock("Behaviour and attention", ["Coalition and quasi-resolution", "Problemistic search", "Escalation of commitment", "Attention: four verbs", "Upper echelons: the filter"]);
-    h += listBlock("Goals and theory", ["Goal specificity and difficulty", "Four mechanisms, three moderators", "Falsifiability and utility", "Construct versus variable", "VRIO"]);
-    h += "</div></div>";
-
-    h += '<div class="section-head" style="margin-top:30px"><div><h2>The comparisons to have ready</h2><p>One shared question, two answers, one difference that matters.</p></div></div>';
-    h += '<div class="grid two">';
-    h += compareCard("ABV versus upper echelons", "Where the filter sits: top-team backgrounds versus organisational structure. He read this one out.");
-    h += compareCard("TCE versus RDT versus institutional", "Efficiency and the transaction, power and the dyad, legitimacy and the field.");
-    h += compareCard("RDT versus RBV", "Outside-in constraint versus inside-out advantage.");
-    h += compareCard("Goal setting versus BTOF", "Goals as a performance lever versus goals as a negotiated aspiration.");
-    h += compareCard("Escalation versus BTOF", "Persist and justify versus search and adjust. Reconcile by responsibility, reversibility and time.");
-    h += compareCard("Weber versus Simon", "Formal rationality of the social order versus bounded rationality of the individual.");
     h += "</div>";
 
     h += '<div class="section-head" style="margin-top:30px"><div><h2>Answer templates</h2><p>Use the same four moves every time. The organisation is yours.</p></div></div>';
@@ -401,6 +489,7 @@
     h += "</div>";
 
     h += '<div class="hook" style="margin-top:26px"><div class="k">What the paper rewards</div><p>Understanding, not memory. Three answers can come straight from the revision slides. The comparison and the application are where you show that you can use a theory on a case you have not seen before.</p></div>';
+    h += '<div class="row" style="margin-top:22px"><button class="btn teal" data-action="exam-tab" data-tab="mock">Sit the mock paper</button></div>';
     return h;
   }
 
@@ -408,14 +497,6 @@
 
   function qrow(n, q, tag, id) {
     return '<button class="qrow" data-nav="module" data-id="' + id + '" style="text-align:left;width:100%;cursor:pointer"><span class="n">' + n + '</span><span class="body"><span class="q">' + q + '</span><span class="tag">' + tag + "</span></span></button>";
-  }
-  function listBlock(title, items) {
-    var h = '<div><h3 style="font-size:14px;color:var(--teal-2);margin-bottom:5px">' + title + "</h3><ul style=\"margin:0;padding-left:18px\">";
-    items.forEach(function (i) { h += '<li class="small" style="margin-bottom:3px">' + i + "</li>"; });
-    return h + "</ul></div>";
-  }
-  function compareCard(t, d) {
-    return '<div class="card" style="padding:16px"><h3 style="font-size:15.5px;margin-bottom:4px">' + t + '</h3><p class="small muted" style="margin:0">' + d + "</p></div>";
   }
   function template(t, d) {
     return '<div class="template"><h3>' + t + "</h3><p>" + d + "</p></div>";
@@ -469,12 +550,10 @@
     app.forEach(function (e) { mock.paper.push({ kind: "Application", tag: e.tag, q: e.q, model: e.model }); });
   }
 
-  function viewMock() {
+  function examMock() {
     ensurePaper();
     var h = "";
-    h += '<div class="kicker">Two hours · five questions · open book</div>';
-    h += "<h1>Mock exam</h1>";
-    h += '<p class="lede">Three easy recall questions, one comparison, one application. The paper is drawn at random, and his exact examples are in the pool. Write full answers, then reveal the models and mark yourself out of 20 per question.</p>';
+    h += '<p class="lede" style="margin-top:0">Three easy recall questions, one comparison, one application. The paper is drawn at random. Write full answers, reveal the models, and mark yourself out of 20 per question.</p>';
 
     h += '<div class="timer-bar no-print"><div><div class="small" style="color:#aab6c4;letter-spacing:.1em;text-transform:uppercase">Time left</div><div class="timer" id="timer">' + fmtTime(mock.remaining) + '</div></div><div class="spacer"></div>';
     h += '<button class="btn sm" id="timer-btn" data-action="timer-toggle">' + (timerId ? "Pause" : (mock.started ? "Resume" : "Start timer")) + "</button>";
@@ -572,7 +651,7 @@
     var nav = e.target.closest("[data-nav]");
     if (nav) {
       e.preventDefault();
-      navigate(nav.getAttribute("data-nav"), nav.getAttribute("data-id"));
+      navigate(nav.getAttribute("data-nav"), nav.getAttribute("data-id"), nav.getAttribute("data-sub"), nav.getAttribute("data-tab"));
       return;
     }
     var el = e.target.closest("[data-action]");
@@ -585,6 +664,24 @@
     }
     if (action === "close-menu") {
       closeMenu();
+      return;
+    }
+    if (action === "toggle-subs") {
+      var sid = el.getAttribute("data-id");
+      state.subOpen[sid] = !(state.subOpen[sid] !== undefined ? state.subOpen[sid] : true);
+      syncChrome();
+      return;
+    }
+    if (action === "exam-tab") {
+      state.examTab = el.getAttribute("data-tab");
+      if (state.examTab === "mock") ensurePaper();
+      render(false);
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === "reveal-exam") {
+      examReveal[el.getAttribute("data-module") + ":" + el.getAttribute("data-q")] = true;
+      render(true);
       return;
     }
 
@@ -617,7 +714,7 @@
       delete quizState[mid4];
       render(true);
     } else if (action === "goto-mock") {
-      navigate("mock");
+      navigate("exam", null, null, "mock");
     } else if (action === "print") {
       window.print();
     } else if (action === "timer-toggle") {
