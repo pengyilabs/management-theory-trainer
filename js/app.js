@@ -63,13 +63,6 @@
   function totalDone() {
     return MODULES.reduce(function (n, m) { return n + moduleDoneCount(m); }, 0);
   }
-  function firstOpen(m) {
-    for (var i = 0; i < m.steps.length; i++) {
-      var r = recOf(m.id, i);
-      if (!r || r.r !== "ok") return i;
-    }
-    return 0;
-  }
   function nextModule(id) {
     for (var i = 0; i < MODULES.length; i++) {
       if (MODULES[i].id === id) return MODULES[i + 1] || null;
@@ -80,19 +73,28 @@
   /* ---------------- navigation ---------------- */
 
   function navigate(view, id, sub) {
+    var target = null;
     if (view === "module") {
       var m = moduleById(id);
       if (!m) return;
       state.view = "module";
       state.moduleId = id;
-      if (sub === null || sub === undefined || sub === "") state.step = firstOpen(m);
-      else state.step = Math.max(0, Math.min(+sub, m.steps.length - 1));
+      if (sub === null || sub === undefined || sub === "") {
+        state.step = 0;
+      } else {
+        state.step = Math.max(0, Math.min(+sub, m.steps.length - 1));
+        target = "sec-" + id + "-" + state.step;
+      }
     } else {
       state.view = view;
       if (view === "exam") ensurePractice();
     }
     closeMenu();
     render(false);
+    if (target) {
+      var el = document.getElementById(target);
+      if (el) { el.scrollIntoView(); return; }
+    }
     window.scrollTo(0, 0);
   }
 
@@ -145,10 +147,7 @@
     var title = "Management Theory";
     if (state.view === "module") {
       var m = moduleById(state.moduleId);
-      if (m) {
-        var si = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
-        title = m.steps[si].t;
-      }
+      if (m) title = m.title;
     } else if (state.view === "exam") title = "Exam practice";
     else if (state.view === "cheat") title = "Cheat sheet";
     var mt = $("#mobile-title");
@@ -221,29 +220,39 @@
   function viewModule(id) {
     var m = moduleById(id);
     if (!m) return '<p>Module not found. <button class="btn" data-nav="home">Back to the modules</button></p>';
-    var i = Math.max(0, Math.min(state.step || 0, m.steps.length - 1));
-    var st = m.steps[i];
-    var rec = recOf(id, i);
+    var done = moduleDoneCount(m);
     var h = "";
 
     h += '<button class="back" data-nav="home">← All modules</button>';
-    h += '<div class="module-tag">' + m.title + "</div>";
-    h += '<div class="step-meta">Step ' + (i + 1) + " of " + m.steps.length + "</div>";
-    h += '<h1 class="step-title">' + st.t + "</h1>";
+    h += '<div class="module-lead">';
+    h += '<div class="module-tag">' + m.paper + "</div>";
+    h += '<h1 class="module-title">' + m.title + "</h1>";
+    h += '<p class="module-sub">' + m.subtitle + "</p>";
+    h += '<div class="module-count">' + (done ? done + " of " + m.steps.length + " answered" : m.steps.length + " steps") + "</div>";
+    h += "</div>";
 
-    h += '<article class="step">';
-    st.lesson.forEach(function (p) { h += "<p>" + p + "</p>"; });
-    if (st.parts && st.parts.length) {
-      h += '<div class="parts"><div class="k">The parts</div><ul>';
-      st.parts.forEach(function (p) { h += "<li>" + p + "</li>"; });
-      h += "</ul></div>";
-    }
-    if (st.fig) h += '<div class="fig">' + st.fig + "</div>";
-    h += questionBlock(m, i, st.q, rec);
-    h += "</article>";
+    h += '<div class="step-stack">';
+    m.steps.forEach(function (st, i) {
+      var rec = recOf(m.id, i);
+      h += '<article class="step" id="sec-' + m.id + "-" + i + '">';
+      h += '<div class="step-kicker">Step ' + (i + 1) + " of " + m.steps.length + "</div>";
+      h += "<h2>" + st.t + "</h2>";
+      st.lesson.forEach(function (p) { h += "<p>" + p + "</p>"; });
+      if (st.parts && st.parts.length) {
+        h += '<div class="parts"><div class="k">The parts</div><ul>';
+        st.parts.forEach(function (p) { h += "<li>" + p + "</li>"; });
+        h += "</ul></div>";
+      }
+      if (st.fig) h += '<div class="fig">' + st.fig + "</div>";
+      h += questionBlock(m, i, st.q, rec);
+      if (i < m.steps.length - 1) {
+        h += '<a class="step-jump" href="#sec-' + m.id + "-" + (i + 1) + '">Next step ↓</a>';
+      }
+      h += "</article>";
+    });
+    h += "</div>";
 
-    h += stepNav(m, i);
-    if (moduleComplete(m)) h += donePanel(m, i);
+    if (moduleComplete(m)) h += donePanel(m);
     return h;
   }
 
@@ -265,7 +274,7 @@
 
     if (!rec) {
       h += '<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-action="show-answer" data-id="' + m.id + '" data-step="' + i + '">Show the correct answer</button></div>';
-      h += '<p class="q-note">You can move to the next step without answering. The moment you do, the correct answer is revealed.</p>';
+      h += '<p class="q-note">You can scroll past this card and come back later. The answer is revealed when you choose one, or when you press Show the correct answer.</p>';
     } else if (rec.r === "ok") {
       h += '<div class="why ok"><b>Correct.</b> ' + q.why + "</div>";
     } else if (rec.r === "wrong") {
@@ -279,18 +288,7 @@
     return h;
   }
 
-  function stepNav(m, i) {
-    var isLast = i === m.steps.length - 1;
-    var h = '<div class="step-nav">';
-    h += '<button class="btn ghost" data-action="step-prev" data-id="' + m.id + '"' + (i === 0 ? " disabled" : "") + ">← Previous</button>";
-    h += '<span class="step-count">' + (i + 1) + " / " + m.steps.length + "</span>";
-    h += '<button class="btn ' + (isLast ? "teal" : "primary") + '" data-action="step-next" data-id="' + m.id + '">' + (isLast ? "Finish module →" : "Next step →") + "</button>";
-    h += "</div>";
-    return h;
-  }
-
-  function donePanel(m, i) {
-    if (i !== m.steps.length - 1) return "";
+  function donePanel(m) {
     var nm = nextModule(m.id);
     var h = '<div class="done-panel">';
     h += '<div class="k">Module complete</div>';
@@ -532,29 +530,6 @@
       if (data.done[mid3]) delete data.done[mid3][si3];
       save();
       render(true);
-      return;
-    }
-
-    if (action === "step-prev") {
-      var mid4 = el.getAttribute("data-id");
-      var m4 = moduleById(mid4);
-      navigate("module", mid4, Math.max(0, state.step - 1));
-      return;
-    }
-
-    if (action === "step-next") {
-      var mid5 = el.getAttribute("data-id");
-      var m5 = moduleById(mid5);
-      if (!m5) return;
-      /* Moving on without answering still tells you the answer. */
-      if (!recOf(mid5, state.step)) mark(mid5, state.step, { r: "seen", c: null });
-      if (state.step < m5.steps.length - 1) {
-        navigate("module", mid5, state.step + 1);
-      } else {
-        var nm = nextModule(mid5);
-        if (nm) navigate("module", nm.id, 0);
-        else navigate("home");
-      }
       return;
     }
 
