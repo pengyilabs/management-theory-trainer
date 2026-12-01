@@ -290,36 +290,151 @@
     h += '<div class="module-lead">';
     h += '<div class="module-tag">Module 00 · All theories</div>';
     h += '<h1 class="module-title">Cheat sheet</h1>';
-    h += '<p class="module-sub">Every theory in one page, with the paper it comes from. Use it as the map, then open a module for the full lesson.</p>';
+    h += '<p class="module-sub">Every theory in one page, with the paper it comes from. Each box gives the definition, the claim, the mechanism and the case. Use it as the map, then open a module for the full lesson.</p>';
     h += '<div class="module-count">11 theories · 11 papers</div>';
     h += "</div>";
     h += '<div class="row no-print" style="margin:16px 0 22px"><button class="btn" data-action="print">Print this page</button></div>';
 
-    h += '<div class="cheat-grid">';
-    h += cheat("Weber", "Three sources of authority: traditional, charismatic, rational-legal. Bureaucracy is rational-legal authority built into structure. Advantage is predictability and accountability, not efficiency. Formal rationality follows the rule; substantive rationality judges the outcome. The gap is the iron cage.", "S2 · Weber and Simon (Scott 2003)", "weber-simon");
-    h += cheat("Simon", "Bounded rationality: intendedly rational but limited by information, cognition and time. Satisficing stops at the first option above the aspiration level. Organisation simplifies decisions through procedures, training, decision premises and the means-ends chain.", "S2 · Weber and Simon (Scott 2003)", "weber-simon");
-    h += cheat("Institutional theory", "Legitimacy is a survival condition. Formal structure as myth and ceremony. Isomorphism: coercive, mimetic, normative. Decoupling separates the certificate from the work. Optimal distinctiveness balances conformity and differentiation.", "S3 · Meyer and Rowan (1977), plus DiMaggio and Powell (1983)", "institutional");
-    h += cheat("Resource dependence", "Dependence is the flip side of power. Power is the asymmetry between the two directions. Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses: buffer, bridge, co-opt, integrate, political action. Outside-in constraint, against RBV's inside-out VRIO advantage.", "S4 · Pfeffer (2003) on Pfeffer and Salancik (1978)", "rdt");
-    h += cheat("Transaction cost economics", "Boundary set by production cost plus governance cost. Attributes: uncertainty, frequency, asset specificity; specificity is the pivot. The fundamental transformation makes a competitive relation bilateral. ΔC stays positive and shrinks. ΔG can go negative. Integrate when ΔC + ΔG is below zero.", "S5 · Williamson (1981)", "tce");
-    h += cheat("Behavioral theory", "The firm is a coalition, so no single maximand. Quasi-resolution: local rationality, acceptable levels, sequential attention. Uncertainty avoidance via short feedback, negotiated environment, buffers. Problemistic search is motivated, local and biased. Aspiration is a blend of industry average and own past.", "S6 · Cyert (1992) on Cyert and March (1963)", "behavioral");
-    h += cheat("Upper echelons (1984 and 2007)", "Outcomes partially predicted by TMT backgrounds. Proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The team, not the hero. Moderators: discretion, job demands, power distribution, behavioural integration, environmental uncertainty. Mechanism is what saves it from being only a framework.", "S7 · Hambrick and Mason (1984); Hambrick (2007)", "echelons");
-    h += cheat("Attention-based view", "Attention is noticing, encoding, interpreting, and focusing time and effort on issues and answers. Three principles: focus, situated attention, structural distribution. Attention structures: rules, players, positions, resources. Channels carry issues. Moves feed back into structure, so attention is path-dependent.", "S8 · Ocasio (1997)", "abv");
-    h += cheat("Goal setting", "Specific and difficult goals beat do-your-best. Four mechanisms: direction, effort, persistence, strategy. Three moderators: commitment, feedback, task complexity. Complex is not difficult. Dark side: narrow goals, too many goals, short horizons, risk taking, unethical behaviour, lost intrinsic motivation.", "S9 · Locke and Latham (2002)", "goals");
-    h += cheat("Escalation", "Persist after negative feedback. Drivers: self-justification, biased information processing, consistency norms. Expo 86: 78 million and a 6 million worst-case deficit became 1.5 billion and a 311 million deficit. Temporal model moves from economics to psychology to politics. Contrast with BTOF: persist versus search, reconciled by responsibility, reversibility, size of shortfall and time.", "S10 · Staw (1981); Ross and Staw (1986)", "escalation");
-    h += cheat("Bacharach", "A theory is a statement of relations among constructs, with assumptions and boundary conditions that make it testable. Four elements: constructs, relations and mechanism, assumptions, boundary conditions. Test: when would this be false? A theory is rejected, never confirmed. Three routes: apply, complete, challenge.", "S11 · Bacharach (1989)", "theory");
-    h += "</div>";
+    var theories = [
+      {
+        t: "Weber",
+        paper: "S2 · Weber and Simon (Scott 2003)",
+        def: "Authority is compliance the subordinate accepts as legitimate. Bureaucracy is rational-legal authority built into structure.",
+        claim: "Rules and offices, not persons, make action predictable and accountable. The advantage is predictability, not efficiency.",
+        mech: "Specialisation, hierarchy, impersonality, qualification and written rules move authority from the person to the office. Formal rationality follows the rule, which buys predictability and can lose the substantive point.",
+        caseText: "A university administrator acts because a regulation gives them the office, not because of family or personality.",
+        flow: ["Legitimate authority", "Rules and offices", "Predictable action", "Accountability"],
+        mod: "weber-simon"
+      },
+      {
+        t: "Simon",
+        paper: "S2 · Weber and Simon (Scott 2003)",
+        def: "Bounded rationality is intendedly rational choice, limited by information, cognition and time. Satisficing stops at the first option above the aspiration level.",
+        claim: "Real decision-makers satisfice rather than optimise, and organisations shape those choices through decision premises.",
+        mech: "Information is costly, attention finite and time short, so search stops at the first option that clears the aspiration level. Procedures, training, decision premises and the means-ends chain remove decisions from the individual.",
+        caseText: "A manager approves the first quote that meets the spec and the budget, not the optimal one.",
+        flow: ["Bounded rationality", "Aspiration level", "Satisficing search", "Good-enough choice"],
+        mod: "weber-simon"
+      },
+      {
+        t: "Institutional theory",
+        paper: "S3 · Meyer and Rowan (1977), plus DiMaggio and Powell (1983)",
+        def: "Organisations adopt structures that are legitimate in their field, to be recognised as proper, not only to be efficient.",
+        claim: "Legitimacy is a survival condition, and field pressure makes organisations in the same field become alike.",
+        mech: "Coercive, mimetic and normative isomorphism spread the myths of the field. When formal structure conflicts with the technical core, decoupling keeps the certificate while the work continues as before.",
+        caseText: "A university publishes learning outcomes and runs a graduation ceremony: neither improves a lecture, but both make the degree recognisable to employers and other universities.",
+        flow: ["Field pressure", "Legitimacy", "Isomorphism", "Decoupling"],
+        mod: "institutional"
+      },
+      {
+        t: "Resource dependence",
+        paper: "S4 · Pfeffer (2003) on Pfeffer and Salancik (1978)",
+        def: "Dependence is the flip side of power. Power is the asymmetry between the two directions of dependence.",
+        claim: "Organisations are constrained from outside by whoever controls the resources they need, so they manage dependence to protect survival and autonomy.",
+        mech: "Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses are buffer, bridge, co-opt, absorb and political action.",
+        caseText: "A restaurant depends on Meituan, Ele.me or JD for customers. The platform is concentrated, sets commissions and ranking unilaterally, and charges about 25 per cent; the restaurant multi-homes, builds a direct channel, or differentiates.",
+        flow: ["Resource need", "Asymmetric dependence", "Power", "Manage dependence"],
+        mod: "rdt"
+      },
+      {
+        t: "Transaction cost economics",
+        paper: "S5 · Williamson (1981)",
+        def: "The boundary of the firm is set by production cost plus the cost of governing the transaction.",
+        claim: "Asset specificity is the pivot: as it rises, market governance becomes expensive and integration wins.",
+        mech: "Bounded rationality and opportunism leave contracts incomplete. Specificity triggers the fundamental transformation from a competitive to a bilateral relation, so integrate when ΔC + ΔG is below zero.",
+        caseText: "Samsung can make a display panel for any device, which is low specificity. A panel engineered specifically for the iPhone is transaction-specific, about 10 million dollars. Once sunk, the price is renegotiated and the party that did not invest has the stronger position.",
+        flow: ["Transaction attributes", "Asset specificity", "Fundamental transformation", "Governance choice"],
+        mod: "tce"
+      },
+      {
+        t: "Behavioral theory",
+        paper: "S6 · Cyert (1992) on Cyert and March (1963)",
+        def: "The firm is a coalition of subunits with partly conflicting goals, so it has no single maximand.",
+        claim: "The firm satisfies, sequences attention, avoids uncertainty and searches near its current solution.",
+        mech: "Quasi-resolution of conflict: local rationality, acceptable levels and sequential attention. Uncertainty is avoided by shortening feedback, negotiating the environment and buffering. Problemistic search is motivated, local and biased.",
+        caseText: "A football club has a star player who wants to play every match and a coach who picks on form. It accommodates both. No one is maximising anything.",
+        flow: ["Coalition", "Conflicting goals", "Quasi-resolution", "Satisficing search"],
+        mod: "behavioral"
+      },
+      {
+        t: "Upper echelons (1984 and 2007)",
+        paper: "S7 · Hambrick and Mason (1984); Hambrick (2007)",
+        def: "Organisational outcomes are partially predicted by the backgrounds of the top management team.",
+        claim: "Backgrounds filter what executives notice, interpret and choose. The team, not the hero, is the unit of analysis.",
+        mech: "Observable proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The 2007 update adds moderators: discretion, job demands, power distribution, behavioural integration and uncertainty.",
+        caseText: "A CEO with a finance background inherits a firm with a strong R&D culture. Under pressure, the CEO cuts long-term research to protect quarterly numbers. The environment did not force it.",
+        flow: ["TMT backgrounds", "Filter: notice and interpret", "Choice", "Outcomes (partially)"],
+        mod: "echelons"
+      },
+      {
+        t: "Attention-based view",
+        paper: "S8 · Ocasio (1997)",
+        def: "Attention is noticing, encoding, interpreting and focusing time and effort on issues and answers.",
+        claim: "Attention is scarce, and the firm's rules, players, positions and resources decide what gets noticed, so similar firms can see different things.",
+        mech: "Three principles: focus, situated attention and structural distribution. Attention structures and channels supply issues and answers, and moves feed back into structure, so attention is path-dependent.",
+        caseText: "A retailer that measures only sales notices a new competitor when revenue falls. One that also tracks customer complaints and technology trends sees the threat earlier.",
+        flow: ["Attention structures", "Channels", "Focus of attention", "Action and feedback"],
+        mod: "abv"
+      },
+      {
+        t: "Goal setting",
+        paper: "S9 · Locke and Latham (2002)",
+        def: "Specific and difficult goals raise performance relative to vague or easy goals.",
+        claim: "Goals work through direction, effort, persistence and strategy, provided there is commitment, feedback and manageable task complexity.",
+        mech: "A specific target removes ambiguity, and a difficult level mobilises effort. On complex tasks the gain shifts from effort to strategy. Narrow, excessive or short-horizon goals can backfire.",
+        caseText: "A sales team told to 'increase sales' changes little. Told to 'add five new accounts in the north region by June', what they do on Monday morning changes.",
+        flow: ["Specific goal", "Difficult goal", "Four mechanisms", "Performance"],
+        mod: "goals"
+      },
+      {
+        t: "Escalation",
+        paper: "S10 · Staw (1981); Ross and Staw (1986)",
+        def: "Escalation is persistence in a failing course of action after negative feedback.",
+        claim: "Decision-makers persist because past investment becomes evidence about the decision, not just about the project.",
+        mech: "Self-justification, biased information processing and consistency norms keep the spiral going. Responsibility starts it, and the drivers shift from economics to psychology to organisational politics.",
+        caseText: "Expo 86 was projected at 78 million dollars with a 6 million worst-case deficit. It became a 1.5 billion dollar project with a 311 million deficit, and there was no backing down.",
+        flow: ["Investment", "Negative feedback", "Self-justification", "More commitment"],
+        mod: "escalation"
+      },
+      {
+        t: "Bacharach",
+        paper: "S11 · Bacharach (1989)",
+        def: "A theory is a statement of relations among constructs, within boundary assumptions and constraints, that makes it testable.",
+        claim: "The course reads this as four parts: constructs, relations and mechanism, assumptions and boundary conditions. A theory is rejected, never confirmed.",
+        mech: "Ask when the claim would be false and what you would observe if it were true. A contribution can apply, complete or challenge.",
+        caseText: "The course's illustration: 'people buy things they like' is not a theory. 'People buy the option they expect to regret least' names a mechanism, an assumption and a testable prediction.",
+        flow: ["Constructs", "Mechanism", "Assumptions and boundaries", "Testable prediction"],
+        mod: "theory"
+      }
+    ];
 
-    h += '<div class="grid two" style="margin-top:22px">';
-    h += '<div class="card"><h2 style="font-size:20px">Names and years</h2><p class="small" style="line-height:1.7">Bacharach 1989 · Weber 1922/1978 · Simon 1947/1957 · Meyer and Rowan 1977 · DiMaggio and Powell 1983 · Pfeffer and Salancik 1978 · Williamson 1981 · Cyert and March 1963 · Hambrick and Mason 1984 · Hambrick 2007 · Ocasio 1997 · Locke and Latham 2002 · Ordóñez et al. 2009 · Staw 1981 · Ross and Staw 1986 · Barney, VRIO.</p></div>';
-    h += '<div class="card"><h2 style="font-size:20px">Numbers to remember</h2><p class="small" style="line-height:1.7">Five questions, two hours, 20 per cent each, 40 per cent of the grade. Three easy, one comparison, one application. Goal difficulty effect sizes d = .52 to .82; specific versus do-your-best d = .42 to .80. Expo 86: 78 million and 6 million deficit, then 1.5 billion and 311 million. Delivery platform commission about 25 per cent. Samsung panel investment about 10 million dollars.</p></div>';
+    h += '<div class="cheat-grid">';
+    theories.forEach(function (x) { h += cheat(x); });
     h += "</div>";
 
     h += '<div class="hook" style="margin-top:24px"><div class="k">If you blank</div><p>Write the definition first, then the theory’s claim, then one mechanism, then the case. A structured partial answer scores better than a full but unordered one. Open the relevant module in this app, copy the one idea sentence, and build from it.</p></div>';
     return h;
   }
 
-  function cheat(t, d, paper, mod) {
-    return '<div class="cheat"><h3>' + t + '</h3><div class="cheat-paper">' + paper + "</div><p>" + d + '</p><button class="cheat-open" data-nav="module" data-id="' + mod + '">Open module →</button></div>';
+  function cheat(x) {
+    var h = '<article class="cheat">';
+    h += '<h3>' + x.t + '</h3>';
+    h += '<div class="cheat-paper">' + x.paper + '</div>';
+    h += '<div class="cheat-flow" aria-label="The claim in one line">';
+    x.flow.forEach(function (n, i) {
+      if (i) h += '<span class="cf-arrow" aria-hidden="true">→</span>';
+      h += '<span class="cf-node">' + n + '</span>';
+    });
+    h += '</div>';
+    h += '<dl class="cheat-parts">';
+    h += '<div><dt>Definition</dt><dd>' + x.def + '</dd></div>';
+    h += '<div><dt>Claim</dt><dd>' + x.claim + '</dd></div>';
+    h += '<div><dt>Mechanism</dt><dd>' + x.mech + '</dd></div>';
+    h += '<div><dt>Case</dt><dd>' + x.caseText + '</dd></div>';
+    h += '</dl>';
+    h += '<button class="cheat-open" data-nav="module" data-id="' + x.mod + '">Open module →</button>';
+    h += '</article>';
+    return h;
   }
 
   /* ---------------- exam practice ---------------- */
