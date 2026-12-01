@@ -382,15 +382,13 @@ textarea.answer:focus{outline:2px solid #9dc4be;outline-offset:1px}
 .total-box .v{font-family:var(--serif);font-size:36px;line-height:1}
 
 /* ---------- cheat sheet ---------- */
-.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
 .cheat{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .cheat h3{font-size:16.5px;margin:0 0 3px;color:var(--teal-2)}
 .cheat-paper{font-size:10.5px;line-height:1.35;color:var(--muted);margin:0 0 10px}
-.cheat-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:0 0 12px}
-.cf-node{display:inline-block;font-size:10px;line-height:1.25;background:var(--paper-3);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--ink-soft)}
-.cf-node:first-child{background:var(--amber-soft);border-color:#d9b26a;color:#7a4d0b;font-weight:600}
-.cf-node:last-child{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
-.cf-arrow{font-size:10px;color:var(--muted)}
+.cheat-fig{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
+.cheat-fig svg{display:block;width:100%;height:auto}
+.cheat-fig text{font-family:var(--sans)}
 .cheat-parts{margin:0;display:flex;flex-direction:column;gap:8px}
 .cheat-parts div{margin:0}
 .cheat-parts dt{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 1px}
@@ -462,9 +460,10 @@ footer p{margin:0 0 6px}
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
-<script src="js/modules-a.js?v=10"></script>
-<script src="js/modules-b.js?v=10"></script>
-<script src="js/exam-data.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/modules-a.js?v=11"></script>
+<script src="js/modules-b.js?v=11"></script>
+<script src="js/exam-data.js?v=11"></script>
+<script src="js/cheat-figs.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
 </body>
 </html>
