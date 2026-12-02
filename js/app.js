@@ -290,7 +290,7 @@
     h += '<div class="module-lead">';
     h += '<div class="module-tag">Module 00 · All theories</div>';
     h += '<h1 class="module-title">Cheat sheet</h1>';
-    h += '<p class="module-sub">Every theory in one page, with the paper it comes from. Each box gives the definition, the claim, the mechanism and the case, plus a diagram of the theory’s moving parts. Use it as the map, then open a module for the full lesson.</p>';
+    h += '<p class="module-sub">Every theory in one page, with the paper it comes from. Each box starts in plain words, then gives the definition, the claim, the mechanism and the case, plus a diagram of the theory’s moving parts. Use it as the map, then open a module for the full lesson.</p>';
     h += '<div class="module-count">11 theories · 11 papers</div>';
     h += "</div>";
     h += '<div class="row no-print" style="margin:16px 0 22px"><button class="btn" data-action="print">Print this page</button></div>';
@@ -299,6 +299,7 @@
       {
         t: "Weber",
         paper: "S2 · Weber and Simon (Scott 2003)",
+        plain: "Authority is the right to give an order and expect it to be followed. Weber's point is that in a modern bureaucracy that right belongs to the office, not the person: the clerk can ask for your documents because the rule says so, even if you have never met her. That is why bureaucracies are predictable and accountable — and why they can be cold, slow and lose sight of the outcome.",
         def: "Authority is compliance the subordinate accepts as legitimate. Bureaucracy is rational-legal authority built into structure.",
         claim: "Rules and offices, not persons, make action predictable and accountable. The advantage is predictability, not efficiency.",
         mech: "Specialisation, hierarchy, impersonality, qualification and written rules move authority from the person to the office. Formal rationality follows the rule, which buys predictability and can lose the substantive point.",
@@ -309,6 +310,7 @@
       {
         t: "Simon",
         paper: "S2 · Weber and Simon (Scott 2003)",
+        plain: "Bounded rationality means you are smart but not omniscient: you do not know every option, you cannot calculate every consequence, and you do not have forever. So you look until an option is good enough, then stop. A manager does not find the perfect supplier; she takes the first quote that meets the spec and the budget. Organisations make this easier by teaching people what to notice and which questions to ask.",
         def: "Bounded rationality is intendedly rational choice, limited by information, cognition and time. Satisficing stops at the first option above the aspiration level.",
         claim: "Real decision-makers satisfice rather than optimise, and organisations shape those choices through decision premises.",
         mech: "Information is costly, attention finite and time short, so search stops at the first option that clears the aspiration level. Procedures, training, decision premises and the means-ends chain remove decisions from the individual.",
@@ -319,6 +321,7 @@
       {
         t: "Institutional theory",
         paper: "S3 · Meyer and Rowan (1977), plus DiMaggio and Powell (1983)",
+        plain: "Institutional theory says organisations also need to look legitimate, not just work well. A university can teach badly and still survive if its degrees are recognised, its ceremonies look right and its forms match what regulators expect. When the official structure and the real work drift apart, the organisation keeps the certificate and quietly does the work its own way — that is decoupling.",
         def: "Organisations adopt structures that are legitimate in their field, to be recognised as proper, not only to be efficient.",
         claim: "Legitimacy is a survival condition, and field pressure makes organisations in the same field become alike.",
         mech: "Coercive, mimetic and normative isomorphism spread the myths of the field. When formal structure conflicts with the technical core, decoupling keeps the certificate while the work continues as before.",
@@ -329,6 +332,7 @@
       {
         t: "Resource dependence",
         paper: "S4 · Pfeffer (2003) on Pfeffer and Salancik (1978)",
+        plain: "No organisation makes everything it needs. If a supplier, a platform or a regulator controls something you cannot easily replace, they have power over you, even if you are profitable. Resource dependence theory says you will try to reduce that dependence — by holding stock, finding a second supplier, signing them up as a partner, buying them, or lobbying the rules. The goal is not just profit; it is to keep breathing without asking permission.",
         def: "Dependence is the flip side of power. Power is the asymmetry between the two directions of dependence.",
         claim: "Organisations are constrained from outside by whoever controls the resources they need, so they manage dependence to protect survival and autonomy.",
         mech: "Dependence rises with importance (magnitude and criticality), discretion and concentration (substitutability). Responses are buffer, bridge, co-opt, absorb and political action.",
@@ -339,6 +343,7 @@
       {
         t: "Transaction cost economics",
         paper: "S5 · Williamson (1981)",
+        plain: "Some things are easy to buy: paper clips, standard parts, a taxi ride. Other things are risky to buy because you have to invest in something that only works with one partner — a factory tool made for one car model, a software system built for one client. Once that money is sunk, the other side can renegotiate. Transaction cost economics says: when the risk gets high enough, it is cheaper to own the activity than to keep negotiating with someone who can hold you up.",
         def: "The boundary of the firm is set by production cost plus the cost of governing the transaction.",
         claim: "Asset specificity is the pivot: as it rises, market governance becomes expensive and integration wins.",
         mech: "Bounded rationality and opportunism leave contracts incomplete. Specificity triggers the fundamental transformation from a competitive to a bilateral relation, so integrate when ΔC + ΔG is below zero.",
@@ -349,6 +354,7 @@
       {
         t: "Behavioral theory",
         paper: "S6 · Cyert (1992) on Cyert and March (1963)",
+        plain: "A firm is not one brain deciding; it is a group of departments with different targets. Sales wants volume, finance wants margin, R&D wants time. Behavioral theory says the firm copes by letting each unit pursue its own local goal, handling goals one at a time, and settling for an acceptable result instead of the best one. When something goes wrong it searches nearby for a fix, not across the whole universe, and it learns slowly from what happened.",
         def: "The firm is a coalition of subunits with partly conflicting goals, so it has no single maximand.",
         claim: "The firm satisfies, sequences attention, avoids uncertainty and searches near its current solution.",
         mech: "Quasi-resolution of conflict: local rationality, acceptable levels and sequential attention. Uncertainty is avoided by shortening feedback, negotiating the environment and buffering. Problemistic search is motivated, local and biased.",
@@ -359,6 +365,7 @@
       {
         t: "Upper echelons (1984 and 2007)",
         paper: "S7 · Hambrick and Mason (1984); Hambrick (2007)",
+        plain: "Executives do not see the whole company or the whole market. They see what their experience has taught them to notice. A former finance chief looks at the numbers; a former engineer looks at the product. Upper echelons theory says the top team's backgrounds act like a filter, so who is in the room partly predicts what the firm will choose — especially when they have room to act. The same environment looks different to different teams.",
         def: "Organisational outcomes are partially predicted by the backgrounds of the top management team.",
         claim: "Backgrounds filter what executives notice, interpret and choose. The team, not the hero, is the unit of analysis.",
         mech: "Observable proxies stand in for cognitive base and values, which filter field of vision, perception and interpretation. The 2007 update adds moderators: discretion, job demands, power distribution, behavioural integration and uncertainty.",
@@ -369,6 +376,7 @@
       {
         t: "Attention-based view",
         paper: "S8 · Ocasio (1997)",
+        plain: "Attention is what the firm actually looks at. Two retailers can face the same market, but if one only counts daily sales and the other also reads complaints and technology news, they will notice different threats. The attention-based view says what gets noticed is not random: rules, meetings, metrics, roles and who has the boss's ear channel attention in predictable ways. Strategy is partly a fight over what the organisation pays attention to.",
         def: "Attention is noticing, encoding, interpreting and focusing time and effort on issues and answers.",
         claim: "Attention is scarce, and the firm's rules, players, positions and resources decide what gets noticed, so similar firms can see different things.",
         mech: "Three principles: focus, situated attention and structural distribution. Attention structures and channels supply issues and answers, and moves feed back into structure, so attention is path-dependent.",
@@ -379,6 +387,7 @@
       {
         t: "Goal setting",
         paper: "S9 · Locke and Latham (2002)",
+        plain: "A vague goal — 'do better' — tells you nothing about where to put your effort. A specific, hard goal — 'add five new accounts in the north region by June' — tells you what to do on Monday. Goal setting theory says specific and difficult goals improve performance because they direct attention, increase effort, keep you going and push you to find a better method. But goals only work if you accept them, get feedback and the task is not so complex that effort alone cannot help.",
         def: "Specific and difficult goals raise performance relative to vague or easy goals.",
         claim: "Goals work through direction, effort, persistence and strategy, provided there is commitment, feedback and manageable task complexity.",
         mech: "A specific target removes ambiguity, and a difficult level mobilises effort. On complex tasks the gain shifts from effort to strategy. Narrow, excessive or short-horizon goals can backfire.",
@@ -389,6 +398,7 @@
       {
         t: "Escalation",
         paper: "S10 · Staw (1981); Ross and Staw (1986)",
+        plain: "Escalation is throwing good money after bad. You have already spent a lot on a failing project; stopping now would mean admitting the earlier decision was wrong. So you spend a little more, then a little more, and the original mistake becomes the reason to continue. The trap is not just stubbornness: it is self-justification, the way we filter information to protect our self-image, and the social pressure to look consistent. Early on it feels like an economic calculation; later it becomes a political fight.",
         def: "Escalation is persistence in a failing course of action after negative feedback.",
         claim: "Decision-makers persist because past investment becomes evidence about the decision, not just about the project.",
         mech: "Self-justification, biased information processing and consistency norms keep the spiral going. Responsibility starts it, and the drivers shift from economics to psychology to organisational politics.",
@@ -399,6 +409,7 @@
       {
         t: "Bacharach",
         paper: "S11 · Bacharach (1989)",
+        plain: "A theory is not a list of things. It is a claim that one thing produces another, with a reason why, and a statement of when it should stop being true. 'People buy things they like' is not a theory. 'People buy the option they expect to regret least' is: it names the moving parts, a mechanism, an assumption, and a prediction you could test. The course's four-part checklist is a way to check whether a theory is doing that work — not a list Bacharach himself wrote.",
         def: "A theory is a statement of relations among constructs, within boundary assumptions and constraints, that makes it testable.",
         claim: "The course reads this as four parts: constructs, relations and mechanism, assumptions and boundary conditions. A theory is rejected, never confirmed.",
         mech: "Ask when the claim would be false and what you would observe if it were true. A contribution can apply, complete or challenge.",
@@ -420,6 +431,7 @@
     var h = '<article class="cheat">';
     h += '<h3>' + x.t + '</h3>';
     h += '<div class="cheat-paper">' + x.paper + '</div>';
+    h += '<div class="cheat-plain"><b>In plain words</b>' + x.plain + '</div>';
     h += '<div class="cheat-fig">' + x.fig + '</div>';
     h += '<dl class="cheat-parts">';
     h += '<div><dt>Definition</dt><dd>' + x.def + '</dd></div>';
