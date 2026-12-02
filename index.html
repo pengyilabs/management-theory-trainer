@@ -382,22 +382,39 @@ textarea.answer:focus{outline:2px solid #9dc4be;outline-offset:1px}
 .total-box .v{font-family:var(--serif);font-size:36px;line-height:1}
 
 /* ---------- cheat sheet ---------- */
-.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
-.cheat{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.cheat h3{font-size:16.5px;margin:0 0 3px;color:var(--teal-2)}
-.cheat-paper{font-size:10.5px;line-height:1.35;color:var(--muted);margin:0 0 10px}
-.cheat-plain{margin:0 0 12px;padding:10px 12px;background:var(--paper-3);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.cheat-grid{display:flex;flex-direction:column;gap:20px}
+.cheat{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cheat h3{font-size:21px;margin:0 0 3px;color:var(--teal-2);letter-spacing:-.01em}
+.cheat-paper{font-size:10.5px;line-height:1.35;color:var(--muted);margin:0 0 12px}
+.cheat-plain{margin:0 0 14px;padding:11px 13px;background:var(--paper-3);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
 .cheat-plain b{display:block;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin:0 0 3px}
-.cheat-fig{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
-.cheat-fig svg{display:block;width:100%;height:auto}
-.cheat-fig text{font-family:var(--sans)}
-.cheat-parts{margin:0;display:flex;flex-direction:column;gap:8px}
+.cheat-visual{margin:0 0 16px}
+.cf-panel{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 13px 9px}
+.cf-panel.cf-ref{border-color:var(--line-strong);background:#faf6ec}
+.cf-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 7px;line-height:1.4}
+.cf-panel.cf-main .cf-kicker{color:var(--teal)}
+.cf-svg{overflow-x:auto}
+.cf-svg svg{display:block;width:100%;height:auto}
+.cf-svg text{font-family:var(--sans)}
+.cf-note{font-size:11px;line-height:1.5;color:var(--muted);margin:9px 0 0;border-top:1px dashed var(--line);padding-top:7px}
+.cf-source{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line-strong);background:var(--paper-3);border-radius:9px;padding:9px 12px;margin:0;font:inherit;color:var(--ink-soft)}
+.cf-source:hover{background:var(--teal-soft);border-color:var(--teal)}
+.cf-source-k{flex:none;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.cf-source-t{font-size:11.5px;line-height:1.35}
+.cf-source-t span{color:var(--teal);font-size:12px}
+.cheat-parts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
 .cheat-parts div{margin:0}
-.cheat-parts dt{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 1px}
+.cheat-parts dt{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 2px}
 .cheat-parts dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
-.cheat-open{margin-top:auto;padding:12px 0 0;border:0;background:none;text-align:left;font-size:11.5px;color:var(--teal);cursor:pointer}
+.cheat-open{margin-top:8px;padding:12px 0 0;border:0;background:none;text-align:left;font-size:11.5px;color:var(--teal);cursor:pointer}
 .cheat-open:hover{text-decoration:underline}
 .cheat b{color:var(--ink)}
+@media(max-width:700px){
+  .cheat{padding:16px}
+  .cheat-parts{grid-template-columns:1fr}
+  .cf-svg svg{min-width:620px}
+  .cf-panel{padding:9px 9px 8px}
+}
 
 /* ---------- professor Q&A ---------- */
 .qa-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -490,8 +507,8 @@ footer p{margin:0 0 6px}
 <script src="js/modules-a.js?v=15"></script>
 <script src="js/modules-b.js?v=15"></script>
 <script src="js/exam-data.js?v=15"></script>
-<script src="js/cheat-figs.js?v=15"></script>
+<script src="js/cheat-figs.js?v=16"></script>
 <script src="js/qa-data.js?v=15"></script>
-<script src="js/app.js?v=15"></script>
+<script src="js/app.js?v=16"></script>
 </body>
 </html>
