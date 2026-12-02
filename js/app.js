@@ -281,30 +281,20 @@
 
   /* ---------------- professor Q&A ---------------- */
 
-  function fmtQaDate(s) {
-    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    var p = String(s || "").split("-");
-    if (p.length !== 3) return s || "";
-    return (+p[2]) + " " + months[+p[1] - 1];
-  }
-
   function viewQa() {
     var qa = window.QA || [];
     var order = ["Weber", "Simon", "Institutional", "RDT", "TCE", "BTOF", "Upper echelons", "ABV", "Goal setting", "Escalation", "Bacharach", "Comparison"];
     var theories = [];
-    var classes = [];
     qa.forEach(function (x) {
       if (theories.indexOf(x.th) < 0) theories.push(x.th);
-      if (classes.indexOf(x.ses) < 0) classes.push(x.ses);
     });
     theories.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
-    classes.sort();
 
     var h = '<div class="module-lead">';
     h += '<div class="module-tag">Across the course · ' + qa.length + ' questions</div>';
     h += '<h1 class="module-title">Professor Q&amp;A</h1>';
-    h += '<p class="module-sub">The questions he asked in class, the answer he expected, and the theory each one belongs to. Drawn from the class transcripts and class notes; use the ID when you want one changed or removed.</p>';
-    h += '<div class="module-count">' + theories.length + ' theory tags · ' + classes.length + ' classes</div>';
+    h += '<p class="module-sub">The questions he asked in class, the answer he expected, and the theory each one belongs to. Use the ID when you want one changed or removed.</p>';
+    h += '<div class="module-count">' + theories.length + ' theory tags</div>';
     h += "</div>";
 
     h += '<div class="qa-tools no-print">';
@@ -312,19 +302,15 @@
     h += '<select id="qa-theory" aria-label="Filter by theory"><option value="All">All theories</option>';
     theories.forEach(function (t) { h += '<option value="' + esc(t) + '">' + esc(t) + "</option>"; });
     h += "</select>";
-    h += '<select id="qa-class" aria-label="Filter by class"><option value="All">All classes</option>';
-    classes.forEach(function (c) { h += '<option value="' + esc(c) + '">' + esc(c) + "</option>"; });
-    h += "</select>";
     h += '<span class="qa-count" id="qa-count">' + qa.length + " questions</span>";
     h += "</div>";
 
     h += '<div class="qa-list" id="qa-list">';
     qa.forEach(function (x) {
-      h += '<article class="qa-card" data-th="' + esc(x.th) + '" data-cls="' + esc(x.ses) + '">';
-      h += '<div class="qa-meta"><span class="qa-id">' + esc(x.id) + '</span><span class="qa-tag">' + esc(x.th) + '</span><span class="qa-class">' + esc(x.ses) + " · " + esc(fmtQaDate(x.cls)) + "</span></div>";
+      h += '<article class="qa-card" data-th="' + esc(x.th) + '">';
+      h += '<div class="qa-meta"><span class="qa-id">' + esc(x.id) + '</span><span class="qa-tag">' + esc(x.th) + "</span></div>";
       h += '<h3 class="qa-q">' + esc(x.q) + "</h3>";
       h += '<div class="qa-a"><b>Expected answer</b><p>' + esc(x.a) + "</p></div>";
-      h += '<div class="qa-src">Source: ' + esc(x.src) + "</div>";
       h += "</article>";
     });
     h += "</div>";
@@ -334,16 +320,13 @@
   function filterQa() {
     var input = document.getElementById("qa-search");
     var th = document.getElementById("qa-theory");
-    var cls = document.getElementById("qa-class");
     var q = input ? input.value.trim().toLowerCase() : "";
     var tv = th ? th.value : "All";
-    var cv = cls ? cls.value : "All";
     var cards = document.querySelectorAll("#qa-list .qa-card");
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       var ok = (tv === "All" || c.getAttribute("data-th") === tv) &&
-        (cv === "All" || c.getAttribute("data-cls") === cv) &&
         (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
       c.style.display = ok ? "" : "none";
       if (ok) shown++;
@@ -753,7 +736,7 @@
     if (e.target.id === "qa-search") filterQa();
   });
   document.addEventListener("change", function (e) {
-    if (e.target.id === "qa-theory" || e.target.id === "qa-class") filterQa();
+    if (e.target.id === "qa-theory") filterQa();
   });
 
   document.addEventListener("keydown", function (e) {
