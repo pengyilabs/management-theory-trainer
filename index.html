@@ -399,6 +399,24 @@ textarea.answer:focus{outline:2px solid #9dc4be;outline-offset:1px}
 .cheat-open:hover{text-decoration:underline}
 .cheat b{color:var(--ink)}
 
+/* ---------- professor Q&A ---------- */
+.qa-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qa-tools input,.qa-tools select{border:1px solid var(--line-strong);background:var(--paper-2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
+.qa-tools input{flex:1;min-width:220px}
+.qa-tools input:focus,.qa-tools select:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
+.qa-count{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.qa-list{display:flex;flex-direction:column;gap:12px}
+.qa-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qa-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+.qa-id{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--teal-2);background:var(--teal-soft);border:1px solid #c9ded9;border-radius:5px;padding:1px 6px}
+.qa-tag{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#7a4d0b;background:var(--amber-soft);border:1px solid #e2c98f;border-radius:999px;padding:1px 8px}
+.qa-class{font-size:10.5px;color:var(--muted)}
+.qa-q{font-size:15.5px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.qa-a b{display:block;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin:0 0 2px}
+.qa-a p{font-size:13.5px;line-height:1.56;margin:0;color:var(--ink-soft)}
+.qa-src{font-size:10px;color:var(--muted);margin-top:7px}
+@media(max-width:600px){.qa-tools input{min-width:0;width:100%}.qa-count{width:100%;margin-left:0}}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12.5px}
 footer p{margin:0 0 6px}
@@ -425,6 +443,7 @@ footer p{margin:0 0 6px}
       <div id="side-steps"></div>
       <div class="side-sep"></div>
       <button class="side-item" data-side="exam" data-nav="exam">Exam practice</button>
+      <button class="side-item" data-side="qa" data-nav="qa">Professor Q&amp;A</button>
     </nav>
     <div class="side-foot">
       <b>Fri 4 Dec · 10:00</b>
@@ -462,10 +481,11 @@ footer p{margin:0 0 6px}
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
-<script src="js/modules-a.js?v=12"></script>
-<script src="js/modules-b.js?v=12"></script>
-<script src="js/exam-data.js?v=12"></script>
-<script src="js/cheat-figs.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/modules-a.js?v=13"></script>
+<script src="js/modules-b.js?v=13"></script>
+<script src="js/exam-data.js?v=13"></script>
+<script src="js/cheat-figs.js?v=13"></script>
+<script src="js/qa-data.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 </body>
 </html>
