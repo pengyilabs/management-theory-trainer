@@ -490,7 +490,7 @@
         mod: "escalation"
       },
       {
-        t: "Bacharach",
+        t: "Organizational theory",
         paper: "S11 · Bacharach (1989)",
         plain: "A theory is not a list of things. It is a claim that one thing produces another, with a reason why, and a statement of when it should stop being true. 'People buy things they like' is not a theory. 'People buy the option they expect to regret least' is: it names the moving parts, a mechanism, an assumption, and a prediction you could test. The course's four-part checklist is a way to check whether a theory is doing that work — not a list Bacharach himself wrote.",
         def: "A theory is a statement of relations among constructs, within boundary assumptions and constraints, that makes it testable.",
@@ -510,12 +510,32 @@
     return h;
   }
 
+  function cheatVisual(f) {
+    var h = '<div class="cheat-visual">';
+    h += '<figure class="cf-panel cf-main"><figcaption class="cf-kicker">' + esc(f.main.kicker) + '</figcaption>';
+    h += '<div class="cf-svg">' + f.main.svg + '</div>';
+    h += '<p class="cf-note">' + esc(f.main.note) + '</p></figure>';
+    if (f.ref) {
+      h += '<figure class="cf-panel cf-ref"><figcaption class="cf-kicker">' + esc(f.ref.kicker) + '</figcaption>';
+      h += '<div class="cf-svg">' + f.ref.svg + '</div>';
+      h += '<p class="cf-note">' + esc(f.ref.note) + '</p></figure>';
+    }
+    if (f.slide) {
+      h += '<button class="cf-source" data-action="open-slide" data-src="' + f.slide.src + '" data-label="' + esc(f.slide.label) + '">';
+      h += '<span class="cf-source-k">Check it yourself</span>';
+      h += '<span class="cf-source-t">' + esc(f.slide.label) + ' <span aria-hidden="true">↗</span></span>';
+      h += '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   function cheat(x) {
     var h = '<article class="cheat">';
     h += '<h3>' + x.t + '</h3>';
     h += '<div class="cheat-paper">' + x.paper + '</div>';
     h += '<div class="cheat-plain"><b>In plain words</b>' + x.plain + '</div>';
-    h += '<div class="cheat-fig">' + x.fig + '</div>';
+    h += cheatVisual(x.fig);
     h += '<dl class="cheat-parts">';
     h += '<div><dt>Definition</dt><dd>' + x.def + '</dd></div>';
     h += '<div><dt>Claim</dt><dd>' + x.claim + '</dd></div>';
