@@ -281,34 +281,59 @@
 
   /* ---------------- professor Q&A ---------------- */
 
+  var QA_THEORY_LABELS = {
+    "Weber": "Weber",
+    "Simon": "Simon",
+    "Institutional": "Institutional theory",
+    "RDT": "Resource dependence",
+    "TCE": "Transaction cost economics",
+    "BTOF": "Behavioral theory of the firm",
+    "Upper echelons": "Upper echelons",
+    "ABV": "Attention-based view",
+    "Goal setting": "Goal setting",
+    "Escalation": "Escalation",
+    "Bacharach": "Organizational theory",
+    "Comparison": "Cross-theory"
+  };
+  var QA_THEORY_ORDER = ["Bacharach", "Weber", "Simon", "Institutional", "RDT", "TCE", "BTOF", "Upper echelons", "ABV", "Goal setting", "Escalation", "Comparison"];
+
+  function qaTheoryLabel(t) {
+    return QA_THEORY_LABELS[t] || t;
+  }
+
   function viewQa() {
     var qa = window.QA || [];
-    var order = ["Weber", "Simon", "Institutional", "RDT", "TCE", "BTOF", "Upper echelons", "ABV", "Goal setting", "Escalation", "Bacharach", "Comparison"];
-    var theories = [];
+    var counts = {};
     qa.forEach(function (x) {
-      if (theories.indexOf(x.th) < 0) theories.push(x.th);
+      counts[x.th] = (counts[x.th] || 0) + 1;
     });
-    theories.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+    var theories = QA_THEORY_ORDER.filter(function (t) { return counts[t]; });
 
     var h = '<div class="module-lead">';
     h += '<div class="module-tag">Across the course · ' + qa.length + ' questions</div>';
     h += '<h1 class="module-title">Professor Q&amp;A</h1>';
-    h += '<p class="module-sub">The questions he asked in class, the answer he expected, and the theory each one belongs to. Use the ID when you want one changed or removed.</p>';
-    h += '<div class="module-count">' + theories.length + ' theory tags</div>';
+    h += '<p class="module-sub">The questions he asked in class, the answer he expected, and the theory each one belongs to. Pick a theory below; use the ID when you want one changed or removed.</p>';
+    h += '<div class="module-count">' + (theories.length - 1) + ' theories + cross-theory</div>';
     h += "</div>";
+
+    h += '<div class="qa-pills no-print" role="group" aria-label="Filter by theory">';
+    h += '<button type="button" class="qa-pill is-on" data-qa-th="All" aria-pressed="true">All <span>' + qa.length + "</span></button>";
+    theories.forEach(function (t) {
+      h += '<button type="button" class="qa-pill" data-qa-th="' + esc(t) + '" aria-pressed="false">' + esc(qaTheoryLabel(t)) + ' <span>' + counts[t] + "</span></button>";
+    });
+    h += "</div>";
+
+    h += '<p class="qa-note"><b>How to read the tags:</b> they use the course’s theory names in full, not abbreviations. <b>Organizational theory</b> is Bacharach’s criteria for judging a theory, not a theory of organisation. <b>Cross-theory</b> means the question connects two or more theories.</p>';
 
     h += '<div class="qa-tools no-print">';
     h += '<input id="qa-search" type="search" placeholder="Search a question, answer, case or theory…" aria-label="Search questions">';
-    h += '<select id="qa-theory" aria-label="Filter by theory"><option value="All">All theories</option>';
-    theories.forEach(function (t) { h += '<option value="' + esc(t) + '">' + esc(t) + "</option>"; });
-    h += "</select>";
-    h += '<span class="qa-count" id="qa-count">' + qa.length + " questions</span>";
+    h += '<span class="qa-count" id="qa-count" aria-live="polite">' + qa.length + " questions</span>";
     h += "</div>";
 
     h += '<div class="qa-list" id="qa-list">';
     qa.forEach(function (x) {
       h += '<article class="qa-card" data-th="' + esc(x.th) + '">';
-      h += '<div class="qa-meta"><span class="qa-id">' + esc(x.id) + '</span><span class="qa-tag">' + esc(x.th) + "</span></div>";
+      h += '<div class="qa-meta"><span class="qa-id">' + esc(x.id) + '</span><span class="qa-tag">' + esc(qaTheoryLabel(x.th)) + "</span></div>";
       h += '<h3 class="qa-q">' + esc(x.q) + "</h3>";
       h += '<div class="qa-a"><b>Expected answer</b><p>' + esc(x.a) + "</p></div>";
       h += "</article>";
@@ -319,9 +344,9 @@
 
   function filterQa() {
     var input = document.getElementById("qa-search");
-    var th = document.getElementById("qa-theory");
+    var active = document.querySelector(".qa-pill.is-on");
     var q = input ? input.value.trim().toLowerCase() : "";
-    var tv = th ? th.value : "All";
+    var tv = active ? active.getAttribute("data-qa-th") : "All";
     var cards = document.querySelectorAll("#qa-list .qa-card");
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
@@ -735,8 +760,17 @@
   document.addEventListener("input", function (e) {
     if (e.target.id === "qa-search") filterQa();
   });
-  document.addEventListener("change", function (e) {
-    if (e.target.id === "qa-theory") filterQa();
+  document.addEventListener("click", function (e) {
+    var pill = e.target.closest ? e.target.closest(".qa-pill") : null;
+    if (!pill) return;
+    var pills = document.querySelectorAll(".qa-pill");
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.remove("is-on");
+      pills[i].setAttribute("aria-pressed", "false");
+    }
+    pill.classList.add("is-on");
+    pill.setAttribute("aria-pressed", "true");
+    filterQa();
   });
 
   document.addEventListener("keydown", function (e) {
