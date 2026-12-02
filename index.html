@@ -400,10 +400,18 @@ textarea.answer:focus{outline:2px solid #9dc4be;outline-offset:1px}
 .cheat b{color:var(--ink)}
 
 /* ---------- professor Q&A ---------- */
+.qa-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.qa-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--ink-soft);border-radius:999px;padding:6px 11px;font-size:12px;line-height:1.2;font-family:inherit;cursor:pointer}
+.qa-pill:hover{border-color:var(--teal);color:var(--ink)}
+.qa-pill.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+.qa-pill span{font-size:10px;opacity:.65}
+.qa-pill.is-on span{opacity:.85}
+.qa-note{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 14px;padding:8px 10px;background:var(--paper-3);border-left:2px solid var(--amber);border-radius:0 6px 6px 0}
+.qa-note b{color:var(--ink-soft)}
 .qa-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.qa-tools input,.qa-tools select{border:1px solid var(--line-strong);background:var(--paper-2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
+.qa-tools input{border:1px solid var(--line-strong);background:var(--paper-2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
 .qa-tools input{flex:1;min-width:220px}
-.qa-tools input:focus,.qa-tools select:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
+.qa-tools input:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
 .qa-count{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .qa-list{display:flex;flex-direction:column;gap:12px}
 .qa-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -479,11 +487,11 @@ footer p{margin:0 0 6px}
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
-<script src="js/modules-a.js?v=14"></script>
-<script src="js/modules-b.js?v=14"></script>
-<script src="js/exam-data.js?v=14"></script>
-<script src="js/cheat-figs.js?v=14"></script>
-<script src="js/qa-data.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
+<script src="js/modules-a.js?v=15"></script>
+<script src="js/modules-b.js?v=15"></script>
+<script src="js/exam-data.js?v=15"></script>
+<script src="js/cheat-figs.js?v=15"></script>
+<script src="js/qa-data.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>
