@@ -10,6 +10,9 @@
   var state = { view: "cheat", moduleId: null, step: 0 };
   var practice = { order: [], idx: 0, answers: {}, filter: "All", done: false };
   var THEME_KEY = "mt_theme";
+  var VIEW_KEY = "mt_view_v1";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var restoreY = restoreView();
 
   function currentTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -84,6 +87,39 @@
     return null;
   }
 
+  function restoreView() {
+    try {
+      var raw = sessionStorage.getItem(VIEW_KEY);
+      if (!raw) return 0;
+      var v = JSON.parse(raw);
+      if (!v) return 0;
+      if (v.view === "module") {
+        var m = moduleById(v.moduleId);
+        if (!m) return 0;
+        state.view = "module";
+        state.moduleId = m.id;
+        state.step = Math.max(0, Math.min(+v.step || 0, m.steps.length - 1));
+      } else if (v.view === "qa" || v.view === "exam" || v.view === "cheat") {
+        state.view = v.view;
+        if (v.view === "exam") ensurePractice();
+      } else {
+        return 0;
+      }
+      return Math.max(0, +v.y || 0);
+    } catch (e) { return 0; }
+  }
+
+  function saveView() {
+    try {
+      sessionStorage.setItem(VIEW_KEY, JSON.stringify({
+        view: state.view,
+        moduleId: state.moduleId,
+        step: state.step,
+        y: window.scrollY || 0
+      }));
+    } catch (e) {}
+  }
+
   /* ---------------- navigation ---------------- */
 
   function navigate(view, id, sub) {
@@ -107,9 +143,10 @@
     render(false);
     if (target) {
       var el = document.getElementById(target);
-      if (el) { el.scrollIntoView(); return; }
+      if (el) { el.scrollIntoView(); saveView(); return; }
     }
     window.scrollTo(0, 0);
+    saveView();
   }
 
   function syncChrome() {
@@ -818,6 +855,21 @@
     if (e.key === "Escape") { closeMenu(); closeSlide(); }
   });
 
+  window.addEventListener("pagehide", saveView);
+  window.addEventListener("beforeunload", saveView);
+
   applyTheme(currentTheme(), false);
   render(false);
+
+  if (restoreY) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, restoreY);
+        root.style.scrollBehavior = prev;
+      });
+    });
+  }
 })();
