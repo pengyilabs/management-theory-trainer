@@ -9,6 +9,26 @@
   var data = load();
   var state = { view: "cheat", moduleId: null, step: 0 };
   var practice = { order: [], idx: 0, answers: {}, filter: "All", done: false };
+  var THEME_KEY = "mt_theme";
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    var isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (e) {}
+    }
+    var btns = document.querySelectorAll('[data-action="toggle-theme"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", isDark ? "true" : "false");
+      btns[i].setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    var labels = document.querySelectorAll(".theme-label");
+    for (var j = 0; j < labels.length; j++) labels[j].textContent = isDark ? "Light mode" : "Dark mode";
+  }
 
   function load() {
     try {
@@ -697,6 +717,7 @@
 
     if (action === "toggle-menu") { toggleMenu(); return; }
     if (action === "close-menu") { closeMenu(); return; }
+    if (action === "toggle-theme") { applyTheme(currentTheme() === "dark" ? "light" : "dark", true); return; }
     if (action === "open-slide") { openSlide(el.getAttribute("data-src"), el.getAttribute("data-label")); return; }
     if (action === "close-slide") { closeSlide(); return; }
 
@@ -797,5 +818,6 @@
     if (e.key === "Escape") { closeMenu(); closeSlide(); }
   });
 
+  applyTheme(currentTheme(), false);
   render(false);
 })();
